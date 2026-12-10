@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Portfolio of Milad, IT Security and Software Testing student at Högskolan Dalarna, developing secure full-stack applications with Next.js, TypeScript, and Supabase." />
+    <link rel="icon" href="data:," />
+    <title>Milad | IT Security and Software Development</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#070B14; --panel:#0D1424; --panel-2:#101A30; --line:rgba(148,163,184,.16);
+        --text:#E8EEF7; --muted:#94A3B8; --muted-2:#64748B;
+        --cyan:#22D3EE; --violet:#8B5CF6; --amber:#F5B544;
+        --grad:linear-gradient(92deg,var(--cyan),var(--violet));
+        --radius:18px; --nav-h:68px;
+        --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+        --font-display:"Space Grotesk","Inter",system-ui,sans-serif;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 14px)}
+      body{
+        margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);
+        font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      ::selection{background:rgba(139,92,246,.45);color:#fff}
+      img{max-width:100%;display:block}
+      a{color:inherit}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{font:inherit}
+      button{cursor:pointer}
+      :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+      .wrap{width:min(1160px,100% - 3rem);margin-inline:auto}
+      @media (max-width:560px){.wrap{width:calc(100% - 2.25rem)}}
+
+      .skip-link{position:fixed;top:-60px;inset-inline-start:16px;z-index:200;background:var(--panel-2);color:var(--text);
+        padding:.6rem 1rem;border-radius:10px;border:1px solid var(--line);transition:top .2s;text-decoration:none;font-weight:600}
+      .skip-link:focus{top:12px}
+
+      /* ---------- Nav ---------- */
+      .nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);
+        background:rgba(7,11,20,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+        border-bottom:1px solid var(--line)}
+      .nav-inner{height:100%;display:flex;align-items:center;gap:1.25rem}
+      .logo{font-family:var(--font-display);font-weight:700;font-size:1.3rem;text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+      .logo .code{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .nav-links{display:flex;gap:.35rem;margin-inline-start:auto}
+      .nav-links a{position:relative;text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem;
+        padding:.55rem .8rem;border-radius:9px;min-height:40px;display:inline-flex;align-items:center;transition:color .2s}
+      .nav-links a:hover{color:var(--text)}
+      .nav-links a.active{color:var(--text)}
+      .nav-links a.active::after{content:"";position:absolute;left:.8rem;right:.8rem;bottom:.28rem;height:2px;border-radius:2px;background:var(--grad)}
+      .lang-switch{display:flex;background:rgba(148,163,184,.09);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+      .lang-switch button{border:0;background:transparent;color:var(--muted);font-size:.82rem;font-weight:600;
+        padding:.32rem .62rem;border-radius:999px;min-height:32px;line-height:1;transition:all .2s}
+      .lang-switch button:hover{color:var(--text)}
+      .lang-switch button[aria-pressed="true"]{background:var(--grad);color:#fff}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;text-decoration:none;font-weight:600;
+        border-radius:12px;padding:.78rem 1.45rem;min-height:48px;font-size:.98rem;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+      .btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 28px -8px rgba(99,102,241,.55)}
+      .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px -8px rgba(99,102,241,.65)}
+      .btn-ghost{background:rgba(148,163,184,.06);border-color:var(--line);color:var(--text)}
+      .btn-ghost:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.5)}
+      .btn-sm{padding:.5rem 1.05rem;min-height:42px;font-size:.9rem;border-radius:10px}
+      .burger{display:none;margin-inline-start:.25rem;background:rgba(148,163,184,.07);border:1px solid var(--line);
+        border-radius:10px;width:44px;height:44px;align-items:center;justify-content:center;color:var(--text)}
+      .mobile-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;z-index:99;
+        background:rgba(10,16,30,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:1rem 0 1.4rem}
+      .mobile-menu.open{display:block}
+      .mobile-menu a{display:flex;align-items:center;min-height:48px;padding:.4rem .4rem;text-decoration:none;font-weight:600;
+        font-size:1.05rem;color:var(--text);border-bottom:1px solid rgba(148,163,184,.08)}
+      .mobile-menu a:last-of-type{border-bottom:0}
+      .mobile-menu .btn{margin-top:1rem;width:100%}
+
+      /* ---------- Hero ---------- */
+      .hero{position:relative;padding:calc(var(--nav-h) + 4.2rem) 0 4.5rem;overflow:hidden}
+      .hero::before{content:"";position:absolute;inset:0;
+        background-image:linear-gradient(rgba(148,163,184,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.055) 1px,transparent 1px);
+        background-size:56px 56px;
+        -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 30%,transparent 78%);
+        mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 30%,transparent 78%)}
+      .glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;opacity:.5}
+      .glow-a{width:480px;height:480px;background:radial-gradient(circle,rgba(34,211,238,.5),transparent 65%);top:-160px;inset-inline-start:-120px;animation:drift 14s ease-in-out infinite alternate}
+      .glow-b{width:520px;height:520px;background:radial-gradient(circle,rgba(139,92,246,.5),transparent 65%);bottom:-240px;inset-inline-end:-140px;animation:drift 18s ease-in-out infinite alternate-reverse}
+      .glow-c{width:300px;height:300px;background:radial-gradient(circle,rgba(245,181,68,.28),transparent 65%);top:38%;inset-inline-end:22%;animation:drift 20s ease-in-out infinite alternate}
+      @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(46px,30px) scale(1.12)}}
+      .hero-grid{position:relative;display:grid;grid-template-columns:1.04fr .96fr;column-gap:3.2rem;row-gap:0;
+        grid-template-areas:"head photo" "body photo";align-items:start}
+      .hero-head{grid-area:head}
+      .hero-body{grid-area:body}
+      .hero-photo{grid-area:photo;align-self:center}
+      .badge{display:inline-flex;align-items:center;gap:.55rem;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.32);
+        color:#A5F3FC;font-size:.85rem;font-weight:600;padding:.42rem .9rem;border-radius:999px}
+      .badge .dot{width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2.2s infinite}
+      @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+      .hero-eyebrow{margin:1.5rem 0 .4rem;color:var(--muted);font-weight:600;font-size:1.02rem}
+      .hero-eyebrow strong{color:var(--text)}
+      h1{font-family:var(--font-display);font-size:clamp(2.7rem,6.2vw,4.4rem);line-height:1.04;letter-spacing:-.025em;margin:0 0 1.3rem;font-weight:700}
+      h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .hero-intro{color:var(--muted);font-size:1.13rem;max-width:34rem;margin:0 0 2rem}
+      .hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:1.7rem}
+      .socials{display:flex;gap:.6rem}
+      .socials a{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;
+        border:1px solid var(--line);background:rgba(148,163,184,.05);color:var(--muted);transition:all .2s}
+      .socials a:hover{color:var(--text);border-color:rgba(34,211,238,.55);transform:translateY(-2px)}
+      .socials svg{width:20px;height:20px}
+      .stats{display:flex;flex-wrap:wrap;gap:2.2rem;margin-top:2.6rem;padding-top:1.7rem;border-top:1px solid var(--line)}
+      .stat .num{font-family:var(--font-display);font-size:1.65rem;font-weight:700;line-height:1.15}
+      .stat .num .unit{font-size:1rem;color:var(--cyan)}
+      .stat .lbl{color:var(--muted);font-size:.88rem;margin-top:.15rem}
+      .photo-frame{position:relative;perspective:900px}
+      .photo-card{position:relative;border-radius:22px;padding:3px;background:linear-gradient(140deg,var(--cyan),rgba(139,92,246,.25) 45%,var(--violet));
+        box-shadow:0 30px 70px -22px rgba(34,211,238,.35),0 30px 80px -30px rgba(139,92,246,.5);transition:transform .35s ease;will-change:transform}
+      .photo-card img{border-radius:19px;width:100%;aspect-ratio:16/10;object-fit:cover}
+      .chip{position:absolute;display:inline-flex;align-items:center;gap:.5rem;background:rgba(13,20,36,.82);
+        backdrop-filter:blur(10px);border:1px solid rgba(148,163,184,.28);border-radius:999px;padding:.5rem .95rem;
+        font-size:.85rem;font-weight:600;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);animation:floaty 6s ease-in-out infinite}
+      .chip svg{width:16px;height:16px;flex:none}
+      .chip-1{top:7%;inset-inline-start:-14px;color:#A5F3FC}
+      .chip-2{top:42%;inset-inline-end:-16px;color:#DDD6FE;animation-delay:-2s}
+      .chip-3{bottom:-16px;inset-inline-start:9%;color:#FDE68A;animation-delay:-4s}
+      @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+      .fade-item{opacity:0;transform:translateY(22px);animation:rise .8s cubic-bezier(.2,.7,.3,1) forwards}
+      @keyframes rise{to{opacity:1;transform:none}}
+
+      /* ---------- Marquee ---------- */
+      .marquee{border-block:1px solid var(--line);background:rgba(13,20,36,.55);overflow:hidden;padding:.95rem 0;
+        -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+      .marquee-track{display:flex;gap:3rem;width:max-content;animation:scrollx 30s linear infinite}
+      .marquee:hover .marquee-track{animation-play-state:paused}
+      .marquee-track span{font-family:var(--font-display);font-weight:600;font-size:.98rem;color:var(--muted);white-space:nowrap;display:inline-flex;align-items:center;gap:3rem}
+      .marquee-track span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--grad);flex:none}
+      @keyframes scrollx{to{transform:translateX(-50%)}}
+
+      /* ---------- Sections ---------- */
+      section{padding:5.6rem 0}
+      .sec-head{margin-bottom:2.6rem}
+      .sec-title{font-family:var(--font-display);font-size:clamp(1.8rem,3.6vw,2.5rem);letter-spacing:-.02em;margin:0;display:flex;align-items:baseline;gap:.9rem;flex-wrap:wrap}
+      .sec-title .no{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:.62em;font-weight:700}
+      .sec-title::after{content:"";flex:1;min-width:60px;height:1px;background:var(--line);align-self:center}
+      .sec-sub{color:var(--muted);margin:.7rem 0 0;max-width:44rem;font-size:1.05rem}
+      .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
+      .reveal.in{opacity:1;transform:none}
+
+      /* About */
+      .about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:start}
+      .about-text p{color:var(--muted);margin:0 0 1.25rem;font-size:1.06rem}
+      .about-text p:first-child{color:var(--text);font-size:1.16rem}
+      .about-text p.point{position:relative;padding-inline-start:1.5rem}
+      .about-text p.point::before{content:"";position:absolute;inset-inline-start:0;top:.68em;width:15px;height:2px;border-radius:2px;background:var(--grad)}
+      .hl{color:var(--cyan);font-weight:600}
+      .hl-amber{color:var(--amber);font-weight:600}
+      .facts{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+      .fact{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.2rem;transition:border-color .25s,transform .25s}
+      .fact:hover{border-color:rgba(34,211,238,.4);transform:translateY(-3px)}
+      .fact .f-ic{width:38px;height:38px;border-radius:10px;background:rgba(34,211,238,.1);display:flex;align-items:center;justify-content:center;margin-bottom:.7rem}
+      .fact .f-ic svg{width:19px;height:19px;color:var(--cyan)}
+      .fact .f-lbl{color:var(--muted-2);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+      .fact .f-val{font-weight:600;margin-top:.2rem;line-height:1.45}
+
+      /* Skills */
+      .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+      .skill-card{background:linear-gradient(160deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);
+        padding:1.6rem;transition:transform .25s,border-color .25s}
+      .skill-card:hover{transform:translateY(-4px);border-color:rgba(139,92,246,.45)}
+      .skill-card h3{font-family:var(--font-display);font-size:1.18rem;margin:0 0 1.1rem;display:flex;align-items:center;gap:.75rem}
+      .skill-ic{width:42px;height:42px;border-radius:11px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;flex:none}
+      .skill-ic svg{width:21px;height:21px;color:#fff}
+      .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+      .tag{font-size:.86rem;font-weight:500;color:#CBD5E1;background:rgba(148,163,184,.08);border:1px solid var(--line);
+        border-radius:999px;padding:.34rem .8rem;transition:all .2s}
+      .tag:hover{border-color:rgba(34,211,238,.6);color:#fff;box-shadow:0 0 16px -2px rgba(34,211,238,.45);transform:translateY(-1px)}
+
+      /* Projects */
+      .filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:2rem}
+      .filters button{border:1px solid var(--line);background:rgba(148,163,184,.05);color:var(--muted);font-weight:600;
+        font-size:.92rem;padding:.55rem 1.15rem;border-radius:999px;min-height:42px;transition:all .2s}
+      .filters button:hover{color:var(--text);border-color:rgba(34,211,238,.5)}
+      .filters button[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
+      .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+      .project-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;
+        transition:transform .3s,border-color .3s,box-shadow .3s;display:flex;flex-direction:column;text-align:start}
+      .project-card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.45);box-shadow:0 24px 50px -20px rgba(34,211,238,.25)}
+      .project-card.hide{display:none}
+      .p-media{position:relative;aspect-ratio:16/9.4;overflow:hidden;background:#0A1120;flex:none}
+      .p-media img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s ease}
+      .project-card:hover .p-media img{transform:scale(1.045)}
+      .p-status{position:absolute;top:.8rem;inset-inline-end:.8rem;font-size:.74rem;font-weight:700;letter-spacing:.04em;
+        padding:.3rem .7rem;border-radius:999px;background:rgba(7,11,20,.78);backdrop-filter:blur(6px);border:1px solid var(--line)}
+      .p-status.live{color:#6EE7B7;border-color:rgba(52,211,153,.45)}
+      .p-status.dev{color:var(--amber);border-color:rgba(245,181,68,.45)}
+      .p-body{padding:1.35rem 1.45rem 1.5rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+      .p-cat{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+      .p-body h3{font-family:var(--font-display);font-size:1.42rem;margin:0;letter-spacing:-.01em}
+      .p-body p{color:var(--muted);margin:0;font-size:.98rem;flex:1}
+      .p-tech{display:flex;flex-wrap:wrap;gap:.42rem;margin-top:.35rem}
+      .p-tech .tag{font-size:.78rem;padding:.24rem .65rem}
+      .p-foot{display:flex;align-items:center;gap:1rem;margin-top:.9rem;padding-top:1rem;border-top:1px solid var(--line)}
+      .p-link{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;font-size:.92rem;color:var(--cyan);text-decoration:none;min-height:36px}
+      .p-link:hover{text-decoration:underline}
+      .p-link svg{width:15px;height:15px}
+      .p-details{margin-inline-start:auto;color:var(--muted);font-size:.9rem;font-weight:600;display:inline-flex;align-items:center;gap:.4rem}
+      .p-details svg{width:15px;height:15px;transition:transform .2s}
+      .project-card:hover .p-details svg{transform:translateX(3px)}
+      [dir="rtl"] .project-card:hover .p-details svg{transform:translateX(-3px) scaleX(-1)}
+      [dir="rtl"] .p-details svg{transform:scaleX(-1)}
+
+      /* Principles */
+      .principles{padding-top:0}
+      .prin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+      .prin{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem;transition:transform .25s,border-color .25s}
+      .prin:hover{transform:translateY(-4px);border-color:rgba(245,181,68,.45)}
+      .prin .skill-ic{margin-bottom:1rem}
+      .prin h3{font-family:var(--font-display);font-size:1.2rem;margin:0 0 .5rem}
+      .prin p{color:var(--muted);margin:0;font-size:.98rem}
+
+      /* Contact */
+      .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.4rem;align-items:start}
+      .contact h2.big{font-family:var(--font-display);font-size:clamp(2rem,4.4vw,3rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1rem}
+      .contact .lead{color:var(--muted);font-size:1.06rem;margin:0 0 1.8rem;max-width:30rem}
+      .email-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+      .email-card .e-lbl{color:var(--muted-2);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem}
+      .email-row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+      .email-row a{font-family:var(--font-display);font-weight:600;font-size:1.12rem;color:var(--cyan);text-decoration:none;word-break:break-all}
+      .email-row a:hover{text-decoration:underline}
+      .copy-btn{margin-inline-start:auto;display:inline-flex;align-items:center;gap:.45rem;background:rgba(148,163,184,.07);
+        border:1px solid var(--line);color:var(--text);font-weight:600;font-size:.88rem;border-radius:10px;padding:.55rem .95rem;min-height:42px;transition:all .2s}
+      .copy-btn:hover{border-color:rgba(34,211,238,.55)}
+      .copy-btn svg{width:16px;height:16px}
+      .form-card{background:linear-gradient(160deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:1.8rem}
+      .field{margin-bottom:1.15rem}
+      .field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.45rem}
+      .field input,.field textarea{width:100%;background:rgba(7,11,20,.6);border:1px solid var(--line);border-radius:11px;
+        color:var(--text);padding:.78rem 1rem;min-height:48px;transition:border-color .2s,box-shadow .2s}
+      .field textarea{min-height:130px;resize:vertical}
+      .field input::placeholder,.field textarea::placeholder{color:var(--muted-2)}
+      .field input:focus,.field textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+      .form-note{color:var(--muted);font-size:.87rem;margin:.9rem 0 0;display:flex;gap:.5rem;align-items:flex-start}
+      .form-note svg{width:15px;height:15px;flex:none;margin-top:.2rem;color:var(--cyan)}
+
+      /* Footer */
+      footer{border-top:1px solid var(--line);padding:2.2rem 0 calc(2.2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+      .foot-inner{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+      .foot-inner p{color:var(--muted);margin:0;font-size:.94rem}
+      .foot-inner .socials{margin-inline-start:auto}
+      .to-top{position:fixed;bottom:calc(1.2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline-end:1.2rem;z-index:90;
+        width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(13,20,36,.9);backdrop-filter:blur(8px);
+        color:var(--text);display:flex;align-items:center;justify-content:center;opacity:.85;transition:opacity .25s,border-color .25s,transform .25s}
+      .to-top:hover{opacity:1;border-color:rgba(34,211,238,.6);transform:translateY(-2px)}
+      .to-top svg{width:20px;height:20px}
+
+      /* Dialog */
+      dialog{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:22px;padding:0;
+        width:min(680px,calc(100% - 2rem));max-height:88vh;overflow:auto;box-shadow:0 40px 100px -20px rgba(0,0,0,.8)}
+      dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(6px)}
+      .dlg-media{position:relative;aspect-ratio:16/8.6;background:#0A1120;overflow:hidden}
+      .dlg-media img{width:100%;height:100%;object-fit:cover;object-position:top center}
+      .dlg-close{position:absolute;top:.9rem;inset-inline-end:.9rem;z-index:3;width:42px;height:42px;border-radius:12px;
+        border:1px solid var(--line);background:rgba(7,11,20,.8);color:var(--text);display:flex;align-items:center;justify-content:center}
+      .dlg-close:hover{border-color:rgba(34,211,238,.6)}
+      .dlg-close svg{width:19px;height:19px}
+      .dlg-body{padding:1.7rem 1.9rem 2rem}
+      .dlg-body h3{font-family:var(--font-display);font-size:1.7rem;margin:.3rem 0 .7rem}
+      .dlg-body p{color:var(--muted);margin:0 0 1.2rem}
+      .dlg-body h4{font-family:var(--font-display);font-size:1rem;margin:1.3rem 0 .6rem}
+      .dlg-high{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+      .dlg-high li{display:flex;gap:.6rem;align-items:flex-start;color:#CBD5E1}
+      .dlg-high svg{width:17px;height:17px;color:var(--cyan);flex:none;margin-top:.28rem}
+      .dlg-actions{margin-top:1.6rem;display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+      .dlg-note{color:var(--amber);font-size:.92rem;font-weight:600;display:inline-flex;gap:.5rem;align-items:center}
+      .dlg-note svg{width:16px;height:16px}
+      .dlg-status-note{color:var(--amber);font-size:.95rem;font-weight:600;margin:-.35rem 0 1.25rem;line-height:1.55}
+
+      /* Dialog gallery + lightbox */
+      .dlg-gallery{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+      .gal-item{margin:0}
+      .gal-btn{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+        background:#0A1120;cursor:zoom-in;transition:border-color .2s,transform .2s}
+      .gal-btn:hover{border-color:rgba(34,211,238,.6);transform:translateY(-2px)}
+      .gal-btn img{width:100%;height:230px;object-fit:cover;object-position:top center}
+      .gal-item figcaption{color:var(--muted);font-size:.9rem;font-weight:600;margin-top:.5rem;text-align:center}
+      @media (max-width:560px){
+        .dlg-gallery{grid-template-columns:1fr}
+        .gal-btn img{height:auto;max-height:300px}
+      }
+      #lightbox{width:min(980px,calc(100% - 2rem))}
+      #lightbox .lb-wrap{position:relative;background:#05080F;border-radius:21px;overflow:hidden}
+      #lightbox img{width:100%;max-height:80vh;object-fit:contain;background:#05080F}
+      #lightbox figcaption{padding:.85rem 1.1rem;color:var(--text);font-weight:600;font-size:.98rem;text-align:center;background:var(--panel)}
+      #lightbox figure{margin:0}
+
+      /* Toast */
+      .toast{position:fixed;left:50%;bottom:calc(1.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        transform:translate(-50%,16px);z-index:300;background:var(--panel-2);border:1px solid rgba(34,211,238,.5);color:var(--text);
+        padding:.8rem 1.25rem;border-radius:13px;font-weight:600;font-size:.95rem;box-shadow:0 18px 44px -12px rgba(0,0,0,.7);
+        opacity:0;pointer-events:none;transition:all .35s;display:flex;align-items:center;gap:.55rem;max-width:calc(100% - 2rem);text-align:center}
+      .toast.show{opacity:1;transform:translate(-50%,0)}
+      .toast svg{width:17px;height:17px;color:#34D399;flex:none}
+
+      /* ---------- Responsive ---------- */
+      @media (max-width:1020px){
+        .chip-1{inset-inline-start:6px}.chip-2{inset-inline-end:6px}
+      }
+      @media (max-width:920px){
+        .nav-links,.nav .btn-talk{display:none}
+        .burger{display:inline-flex}
+        .hero{padding-top:calc(var(--nav-h) + 2.6rem)}
+        .hero-grid{grid-template-columns:1fr;grid-template-areas:"head" "photo" "body";row-gap:2rem}
+        .hero-photo{max-width:560px}
+        .about-grid,.contact-grid{grid-template-columns:1fr}
+        .prin-grid{grid-template-columns:1fr}
+        .skills-grid{grid-template-columns:1fr}
+      }
+      @media (max-width:640px){
+        h1{font-size:clamp(1.85rem,8.8vw,2.7rem)}
+        .projects-grid{grid-template-columns:1fr}
+        .stats{gap:1.4rem}
+        .facts{grid-template-columns:1fr 1fr}
+        section{padding:4.2rem 0}
+        .hero-ctas .btn{flex:1;justify-content:center}
+        .dlg-body{padding:1.3rem 1.2rem 1.6rem}
+        .form-card{padding:1.3rem}
+        .logo{font-size:1.15rem}
+        .lang-switch button{padding:.32rem .5rem;font-size:.78rem}
+      }
+      @media (prefers-reduced-motion:reduce){
+        html{scroll-behavior:auto}
+        *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+        .fade-item{opacity:1;transform:none}
+        .reveal{opacity:1;transform:none}
+        .marquee-track{animation:none}
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="logo" href="#top" aria-label="Milad — home"><span class="code">&lt;/&gt;</span> milad.</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#about" data-nav="about" data-i18n="navAbout">About</a>
+          <a href="#skills" data-nav="skills" data-i18n="navSkills">Skills</a>
+          <a href="#projects" data-nav="projects" data-i18n="navProjects">Projects</a>
+          <a href="#contact" data-nav="contact" data-i18n="navContact">Contact</a>
+        </nav>
+        <div style="margin-inline-start:auto;display:flex;align-items:center;gap:.8rem" class="nav-right">
+          <div class="lang-switch" role="group" aria-label="Language / Språk / اللغة">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="sv" aria-pressed="false">SV</button>
+            <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+          </div>
+          <a class="btn btn-primary btn-sm btn-talk" href="#contact" data-i18n="navTalk">Let's talk</a>
+          <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="wrap">
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#skills" data-i18n="navSkills">Skills</a>
+        <a href="#projects" data-i18n="navProjects">Projects</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+        <a class="btn btn-primary" href="#contact" data-i18n="navTalk">Let's talk</a>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <div class="hero" id="top">
+        <div class="glow glow-a"></div><div class="glow glow-b"></div><div class="glow glow-c"></div>
+        <div class="wrap hero-grid">
+          <div class="hero-head">
+            <span class="badge fade-item" style="animation-delay:.05s"><span class="dot"></span><span data-i18n="badge">Available for new opportunities</span></span>
+            <p class="hero-eyebrow fade-item" style="animation-delay:.15s"><span data-i18n="heroHi">Hi, I'm</span> <strong>Milad</strong> — <span data-i18n="heroRole">IT Security &amp; Web Development</span></p>
+            <h1 class="fade-item" style="animation-delay:.25s"><span data-i18n="heroH1a">Building resilient,</span><br /><span class="grad" data-i18n="heroH1b">secure software.</span></h1>
+          </div>
+          <div class="hero-photo fade-item" style="animation-delay:.45s">
+            <div class="photo-frame">
+              <div class="photo-card" id="photoCard">
+                <img src="assets/img-d81a156627.webp" width="960" height="540" alt="Milad working at his desk in the evening, code on a laptop screen, warm lamp light" data-i18n-alt="heroAlt" />
+              </div>
+              <span class="chip chip-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="chip1">Secure development lifecycle</span></span>
+              <span class="chip chip-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>Next.js + Supabase</span></span>
+              <span class="chip chip-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="chip3">Based in Sweden</span></span>
+            </div>
+          </div>
+          <div class="hero-body">
+            <p class="hero-intro fade-item" style="animation-delay:.35s" data-i18n="heroIntro">I am an IT Security and Software Testing student at Högskolan Dalarna, developing full-stack applications with security integrated across the software development lifecycle.</p>
+            <div class="hero-ctas fade-item" style="animation-delay:.5s">
+              <a class="btn btn-primary" href="#projects"><span data-i18n="ctaWork">Explore selected work</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+              <a class="btn btn-ghost" href="#contact" data-i18n="ctaTalk">Start a conversation</a>
+            </div>
+            <div class="socials fade-item" style="animation-delay:.6s">
+              <a href="https://github.com/Milad-Alabd" target="_blank" rel="noopener" aria-label="GitHub — Milad-Alabd"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+              <a href="https://www.linkedin.com/in/milad-al-abd/" target="_blank" rel="noopener" aria-label="LinkedIn — Milad"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z"/></svg></a>
+              <a href="mailto:hello@miladalabd.dev" aria-label="Email — hello@miladalabd.dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+            </div>
+            <div class="stats fade-item" style="animation-delay:.7s">
+              <div class="stat"><div class="num"><span data-count="5">0</span></div><div class="lbl" data-i18n="stat1">projects built</div></div>
+              <div class="stat"><div class="num"><span data-count="3">0</span></div><div class="lbl" data-i18n="stat2">languages</div></div>
+              <div class="stat"><div class="num" data-i18n="heroSince">Since 2023</div><div class="lbl">Högskolan Dalarna</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ MARQUEE ============ -->
+      <div class="marquee" dir="ltr" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack"></div>
+      </div>
+
+      <!-- ============ ABOUT ============ -->
+      <section id="about" aria-labelledby="aboutTitle">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2 class="sec-title" id="aboutTitle"><span class="no">01.</span><span data-i18n="aboutTitle">About Me</span></h2>
+          </div>
+          <div class="about-grid">
+            <div class="about-text reveal">
+              <p data-i18n="aboutP1">I'm currently pursuing a degree in IT Security and Software Testing at Högskolan Dalarna, with a focus on resilient architecture, Linux administration, and ethical hacking.</p>
+              <p class="point" data-i18n="aboutP2">I specialize in integrating security across the full software development lifecycle, evidenced by my development of encrypted messaging, marketplace, and productivity applications utilizing Next.js, TypeScript, Supabase, and related technologies.</p>
+              <p class="point" data-i18n="aboutP3">I am actively seeking opportunities to leverage this expertise in the development of secure, high-quality technical solutions.</p>
+            </div>
+            <div class="facts reveal">
+              <div class="fact">
+                <div class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <div class="f-lbl" data-i18n="fact1L">Based in</div><div class="f-val" data-i18n="fact1V">Sweden</div>
+              </div>
+              <div class="fact">
+                <div class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+                <div class="f-lbl" data-i18n="fact2L">Languages</div><div class="f-val" data-i18n="fact2V">Swedish, English, Arabic</div>
+              </div>
+              <div class="fact">
+                <div class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><line x1="22" y1="10" x2="22" y2="16"/></svg></div>
+                <div class="f-lbl" data-i18n="fact3L">Education</div><div class="f-val" data-i18n="fact3V">Högskolan Dalarna · since 2023</div>
+              </div>
+              <div class="fact">
+                <div class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+                <div class="f-lbl" data-i18n="fact4L">Focus</div><div class="f-val" data-i18n="fact4V">Cybersecurity &amp; full-stack development</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SKILLS ============ -->
+      <section id="skills" aria-labelledby="skillsTitle" style="padding-top:1rem">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2 class="sec-title" id="skillsTitle"><span class="no">02.</span><span data-i18n="skillsTitle">Skills</span></h2>
+            <p class="sec-sub" data-i18n="skillsSub">A combination of security, development, and platform skills applied across coursework and independent projects.</p>
+          </div>
+          <div class="skills-grid" id="skillsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ============ PROJECTS ============ -->
+      <section id="projects" aria-labelledby="projectsTitle" style="padding-top:1rem">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2 class="sec-title" id="projectsTitle"><span data-i18n="projectsH">Selected work.</span></h2>
+            <p class="sec-sub" data-i18n="projectsSub">Independent projects applying secure development practices to messaging, social, booking, marketplace, and productivity applications.</p>
+          </div>
+          <div class="filters reveal" id="filters" role="group" aria-label="Project filters"></div>
+          <div class="projects-grid" id="projectsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ============ PRINCIPLES ============ -->
+      <section class="principles" aria-labelledby="prinTitle">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2 class="sec-title" id="prinTitle"><span data-i18n="prinTitle">How I work</span></h2>
+          </div>
+          <div class="prin-grid">
+            <article class="prin reveal">
+              <span class="skill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <h3 data-i18n="prin1T">Security across the lifecycle</h3>
+              <p data-i18n="prin1D">Security requirements, implementation, and testing are addressed throughout development, from architecture and design to deployment and maintenance.</p>
+            </article>
+            <article class="prin reveal">
+              <span class="skill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/><path d="M11 8v3l2 2"/></svg></span>
+              <h3 data-i18n="prin2T">Resilient architecture</h3>
+              <p data-i18n="prin2D">Systems are designed with clear boundaries, sound data handling, and dependable infrastructure, including Linux administration and well-structured backends.</p>
+            </article>
+            <article class="prin reveal">
+              <span class="skill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+              <h3 data-i18n="prin3T">Quality through testing</h3>
+              <p data-i18n="prin3D">Software testing is treated as part of development, supporting reliable releases and maintainable code.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section id="contact" class="contact" aria-labelledby="contactTitle" style="padding-top:1rem">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2 class="sec-title"><span class="no">03.</span><span data-i18n="contactKicker">Start a conversation</span></h2>
+          </div>
+          <div class="contact-grid">
+            <div class="reveal">
+              <h2 class="big" id="contactTitle" data-i18n="contactH">Let's discuss your next project.</h2>
+              <p class="lead" data-i18n="contactText">I am currently seeking opportunities in IT security and software development. Enquiries regarding roles, projects, or collaboration are welcome.</p>
+              <div class="email-card">
+                <div class="e-lbl" data-i18n="emailLabel">Write to me at</div>
+                <div class="email-row">
+                  <a href="mailto:hello@miladalabd.dev">hello@miladalabd.dev</a>
+                  <button class="copy-btn" id="copyEmail" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span data-i18n="copy">Copy</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <form class="form-card reveal" id="contactForm" novalidate>
+              <div class="field">
+                <label for="fName" data-i18n="fName">Your name</label>
+                <input id="fName" name="name" type="text" autocomplete="name" required data-i18n-ph="fNamePh" placeholder="Your full name" />
+              </div>
+              <div class="field">
+                <label for="fEmail" data-i18n="fEmail">Email address</label>
+                <input id="fEmail" name="email" type="email" autocomplete="email" required data-i18n-ph="fEmailPh" placeholder="you@example.com" />
+              </div>
+              <div class="field">
+                <label for="fMsg" data-i18n="fMsg">Your message</label>
+                <textarea id="fMsg" name="message" required data-i18n-ph="fMsgPh" placeholder="Tell me about your project, role, or idea…"></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit" style="width:100%">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                <span data-i18n="fSend">Send inquiry</span>
+              </button>
+              <p class="form-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span data-i18n="fNote">Your email app will open with your message ready to send.</span>
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-inner">
+        <p data-i18n="footer">Designed &amp; built by Milad. © 2026.</p>
+        <div class="socials">
+          <a href="https://github.com/Milad-Alabd" target="_blank" rel="noopener" aria-label="GitHub — Milad-Alabd"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+          <a href="https://www.linkedin.com/in/milad-al-abd/" target="_blank" rel="noopener" aria-label="LinkedIn — Milad"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z"/></svg></a>
+          <a href="mailto:hello@miladalabd.dev" aria-label="Email — hello@miladalabd.dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="to-top" id="toTop" type="button" aria-label="Back to top" data-i18n-aria="toTop">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+    </button>
+
+    <dialog id="projectDialog" aria-labelledby="dlgTitle">
+      <div class="dlg-media" id="dlgMedia"></div>
+      <div class="dlg-body">
+        <div class="p-cat" id="dlgCat"></div>
+        <h3 id="dlgTitle"></h3>
+        <p id="dlgDesc"></p>
+        <p id="dlgStatus" class="dlg-status-note" hidden></p>
+        <div id="dlgGalleryWrap" hidden>
+          <h4 id="dlgGalleryTitle"></h4>
+          <div class="dlg-gallery" id="dlgGallery"></div>
+        </div>
+        <h4 data-i18n="dlgHighlights">Highlights</h4>
+        <ul class="dlg-high" id="dlgHigh"></ul>
+        <h4 data-i18n="dlgTech">Tech stack</h4>
+        <div class="chips" id="dlgTech"></div>
+        <div class="dlg-actions" id="dlgActions"></div>
+      </div>
+    </dialog>
+
+    <dialog id="lightbox" aria-labelledby="lbCap">
+      <div class="lb-wrap">
+        <button class="dlg-close" id="lbClose" type="button" aria-label="Close image viewer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <figure>
+          <img id="lbImg" alt="" />
+          <figcaption id="lbCap"></figcaption>
+        </figure>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      <span id="toastText"></span>
+    </div>
+
+    <script>
+    (function(){
+      "use strict";
+      var EMAIL = "hello@miladalabd.dev";
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ============ Icons ============ */
+      var IC = {
+        shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+        code:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+        db:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>',
+        wrench:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+        lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+        check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+        ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+        arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
+        x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+        clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
+      };
+
+      /* ============ Translations ============ */
+      var T = {
+        en:{
+          skip:"Skip to content", navAbout:"About", navSkills:"Skills", navProjects:"Projects", navContact:"Contact", navTalk:"Let's talk",
+          menuOpen:"Open menu", menuClose:"Close menu",
+          badge:"Available for new opportunities", heroHi:"Hi, I'm", heroRole:"IT Security & Web Development",
+          heroH1a:"Building resilient,", heroH1b:"secure software.",
+          heroIntro:"I am an IT Security and Software Testing student at Högskolan Dalarna, developing full-stack applications with security integrated across the software development lifecycle.",
+          heroAlt:"Milad working at his desk in the evening, code on a laptop screen, warm lamp light",
+          ctaWork:"Explore selected work", ctaTalk:"Start a conversation",
+          chip1:"Secure development lifecycle", chip3:"Based in Sweden",
+          stat1:"projects built", stat2:"languages", heroSince:"Since 2023", fact3V:"H\u00f6gskolan Dalarna \u00b7 since 2023",
+          aboutTitle:"About Me",
+          aboutP1:"I'm currently pursuing a degree in IT Security and Software Testing at Högskolan Dalarna, with a focus on resilient architecture, Linux administration, and ethical hacking.",
+          aboutP2:"I specialize in integrating security across the full software development lifecycle, evidenced by my development of encrypted messaging, marketplace, and productivity applications utilizing Next.js, TypeScript, Supabase, and related technologies.",
+          aboutP3:"I am actively seeking opportunities to leverage this expertise in the development of secure, high-quality technical solutions.",
+          fact1L:"Based in", fact1V:"Sweden", fact2L:"Languages", fact2V:"Swedish, English, Arabic",
+          fact3L:"Education", fact4L:"Focus", fact4V:"IT security and full-stack development",
+          skillsTitle:"Skills", skillsSub:"A combination of security, development, and platform skills applied across coursework and independent projects.",
+          skillGroups:["Security","Web Development","Data & Backend","Tools"],
+          projectsH:"Selected work.", projectsSub:"Five projects across secure messaging, social, productivity, booking, and marketplaces \u2014 three live, two in development.",
+          filters:{all:"All",apps:"Applications",websites:"Websites",security:"Security"},
+          filtersLabel:"Project filters",
+          live:"Live", inDev:"In development", details:"Details", visitLive:"Visit live site", viewPrototype:"View prototype", openLive:"Open live app",
+          noDemo:"In development — no live demo yet",
+          dlgHighlights:"Highlights", dlgTech:"Tech stack", dlgClose:"Close dialog",
+          dlgGallery:"Screenshots", lbClose:"Close image viewer", viewLarger:"View larger:",
+          prinTitle:"How I work",
+          prin1T:"Security across the lifecycle", prin1D:"Security requirements, implementation, and testing are addressed throughout development, from architecture and design to deployment and maintenance.",
+          prin2T:"Resilient architecture", prin2D:"Systems are designed with clear boundaries, sound data handling, and dependable infrastructure, including Linux administration and well-structured backends.",
+          prin3T:"Quality through testing", prin3D:"Software testing is treated as part of development, supporting reliable releases and maintainable code.",
+          contactKicker:"Start a conversation", contactH:"Let's discuss your next project.",
+          contactText:"I am currently seeking opportunities in IT security and software development. Enquiries regarding roles, projects, or collaboration are welcome.",
+          emailLabel:"Write to me at", copy:"Copy", copied:"Email address copied to clipboard",
+          fName:"Your name", fEmail:"Email address", fMsg:"Your message",
+          fNamePh:"Your full name", fEmailPh:"you@example.com", fMsgPh:"Tell me about your project, role, or idea…",
+          fSend:"Send inquiry", fNote:"Your email app will open with your message ready to send.",
+          fSubject:"Portfolio inquiry from ", fFrom:"From", toastMail:"Opening your email app…",
+          fInvalid:"Please fill in your name, a valid email, and a message first.",
+          footer:"Designed & built by Milad. © 2026.", toTop:"Back to top",
+          projects:[
+            {id:"simplechat", cat:"Encrypted messaging application", title:"SimpleChat", filter:"security", status:"live", live:"https://simplechat69.web.app",
+             statusNote:"Status: Live. An update is in preparation adding MLS multi-device management, safety-number verification, and encrypted groups; the device-revocation design is under security review.",
+             img:"assets/img-bd40408f79.jpg", imgAlt:"SimpleChat encrypted private chat view: conversation list with Global Chat and a private conversation showing Encrypted Message placeholders", pos:"center", tech:["React","Vite","Firebase","Web Crypto API"],
+             desc:"A messaging application implementing authenticated, end-to-end encrypted private communication with device key management, alongside a public Global Chat room.",
+             long:"SimpleChat is a messaging application built with React to implement authenticated, end-to-end encrypted private communication. Messages are encrypted on the client with the Web Crypto API before they are sent, so only ciphertext is transmitted. The project covers user authentication and session handling, client-side key generation, and key management across sessions.",
+             high:["End-to-end encrypted private messaging with device keys and a recovery passphrase","Public Global Chat alongside private conversations","Image sharing, typing indicators, and user search by username or email","User profiles, blocking, and account-health security settings","Google, phone number, and email sign-in with light and dark themes","MLS multi-device support, safety-number verification, and encrypted groups in preparation"],
+             gallery:[
+               {src:"assets/img-bd40408f79.jpg", alt:"SimpleChat encrypted private chat view: conversation list with user search and Global Chat, and a private conversation showing Encrypted Message placeholders", cap:"Encrypted private chat"},
+               {src:"assets/img-4afe348c7e.jpg", alt:"SimpleChat Security settings: end-to-end encryption key active on this device and the MLS Devices (Experimental) section", cap:"Security settings (upcoming release)"},
+               {src:"assets/img-6e1fe583c8.jpg", alt:"SimpleChat conversation list with the encrypted groups G-Test and G-Test2 and an MLS encrypted message, next to an open conversation", cap:"Encrypted groups (upcoming release)"},
+               {src:"assets/img-84be1f43fa.jpg", alt:"SimpleChat sign-in screen at desktop width in the light theme: a centered sign-in card with Continue with Google, Continue with Phone Number, and email and password fields", cap:"Sign-in, desktop"},
+               {src:"assets/img-e6c373e80c.png", alt:"SimpleChat sign-in screen on mobile in the dark theme: Continue with Google, Continue with Phone Number, and email and password fields", cap:"Sign-in, mobile (dark theme)"}
+             ]},
+            {id:"happybit", cat:"Social platform", title:"HappyBit", filter:"apps", status:"live", live:"https://happy-bit.vercel.app",
+             img:"assets/img-2c4b25cb87.png", imgAlt:"Screenshot of the HappyBit social app home feed with the post composer and a photo post", tech:["Next.js","Firebase","Cloudinary"],
+             desc:"A social web application with a home feed, photo and video posts, groups, notifications, private messages, user profiles, and an in-app AI assistant.",
+             long:"HappyBit is a social web app built around a home feed where people share text, photo, and video posts. Around the feed sit groups, notifications, and user profiles with followers, alongside private messaging and an in-app AI assistant. Built with Next.js and Firebase, it uses Cloudinary for media handling — uploads, storage, and delivery — so photo and video posts stay fast, and the layout adapts from a wide desktop view to a compact mobile one.",
+             high:["Home feed with photo and video posting","Groups, notifications, and user profiles","Private messaging and AI assistant features","Responsive desktop and mobile interfaces"],
+             gallery:[
+               {src:"assets/img-c13600bbc8.png", alt:"HappyBit on desktop: sidebar navigation with groups, home, search, notifications and messages, a post composer, and a photo post in the feed", cap:"Desktop feed"},
+               {src:"assets/img-ca6d030dfb.jpg", alt:"HappyBit on mobile: a user profile page showing post, follower and following counts above a photo post", cap:"Mobile profile"}
+             ]},
+            {id:"milado", cat:"Productivity application", title:"MilaDo", filter:"apps", status:"live", openLive:true, live:"https://milado-app.vercel.app/",
+             statusNote:"Status: Live and actively developed. Accounts, MFA, and data controls are shipped; a no-account demo is in preparation.",
+             img:"assets/img-da938349ad.png", imgAlt:"Screenshot of the MilaDo workspace board with To Do, In Progress, and Completed task columns", tech:["React","Express","Supabase","PostgreSQL","Google Gemini API"],
+             desc:"A full-stack task workspace, live and actively developed, with board, list, and timeline views, natural-language quick add, sub-tasks, and optional Gemini AI features gated by explicit, server-enforced consent.",
+             long:"MilaDo is a live, full-stack task workspace: a Vite and React frontend on Vercel, an Express backend, and Supabase Auth and PostgreSQL with per-user row-level security policies. Shipped features include email and password accounts with password recovery, TOTP multi-factor authentication with step-up verification for sensitive changes, and account deletion with password confirmation. The workspace offers board, list, and timeline views, natural-language quick add, sub-tasks, and priorities and categories, with JSON export and import offering a replace or merge choice. Optional Google Gemini AI features \u2014 task breakdown, insights, and voice-to-task \u2014 are gated by explicit, server-enforced AI consent, and the privacy and terms pages describe the real data flow with a complete GDPR rights list. The app is hardened with rate limiting keyed to real client IPs and a pinned Content-Security-Policy, backed by an automated test suite of 35 tests and CI. A guest demo mode with a signed-out landing page is built and in review, so a no-account demo is in preparation rather than live.",
+             high:["Email/password accounts with password recovery, plus TOTP MFA with step-up verification","Board, list, and timeline views with sub-tasks, priorities, and categories","Natural-language quick add and JSON export/import with replace or merge","Optional Gemini AI features gated by explicit, server-enforced AI consent","Account deletion with password confirmation and per-user row-level security","Rate limiting, pinned Content-Security-Policy, and 35 automated tests with CI","A no-account demo is in preparation"],
+             gallery:[
+               {src:"assets/img-da938349ad.png", alt:"MilaDo workspace board showing To Do, In Progress, and Completed columns with task cards, priority filters, and the quick add field", cap:"Workspace board"},
+               {src:"assets/img-51eb710f39.jpg", alt:"MilaDo on mobile: the workspace board with task cards, priority filters, the quick add field, and bottom navigation with Board, Timeline, New Task, and Settings", cap:"Mobile workspace"}
+             ]},
+            {id:"barberare", cat:"Client booking website", title:"Barberare Osama", filter:"websites", status:null, live:null, statusNote:"Client project: website and booking flow built for a local barbershop.",
+             img:"assets/img-bc4a4965ec.webp", imgAlt:"Screenshot of the Barberare Osama barbershop website homepage", tech:["React","Tailwind CSS","Supabase","Render"],
+             desc:"A website and online appointment booking system for a barbershop in Borlänge, Sweden, with service information and a structured booking flow.",
+             long:"Barberare Osama is the website and online appointment booking system for a barbershop in Borlänge, Sweden. Visitors can browse services and prices, then book an appointment through a structured flow, with booking data managed in Supabase.",
+             high:["Online appointment booking flow","Service and business presentation","Supabase-backed data management"]},
+            {id:"driveport", cat:"Marketplace prototype", title:"DrivePort", filter:"apps", status:"dev", live:null,
+             img:"assets/img-2bab548c95.webp", imgAlt:"Screenshot of a DrivePort vehicle listing page (demo data)", tech:["Next.js","Express","TypeScript","PostgreSQL","Prisma"],
+             desc:"A vehicle marketplace prototype featuring searchable listings, dealer profiles, and an enclosed transport request flow. Screenshots present demo data.",
+             long:"DrivePort is a vehicle marketplace prototype built with Next.js, Express, TypeScript, and PostgreSQL with Prisma. It features searchable listings, dealer profiles, and an enclosed transport request flow for moving vehicles between sellers and buyers. The project is in development and has no live demo yet; the screenshots present demo data.",
+             high:["Searchable vehicle listings","Dealer profiles","Transport request workflow"]}
+          ]
+        },
+        sv:{
+          skip:"Hoppa till innehållet", navAbout:"Om mig", navSkills:"Kompetens", navProjects:"Projekt", navContact:"Kontakt", navTalk:"Hör av dig",
+          menuOpen:"Öppna menyn", menuClose:"Stäng menyn",
+          badge:"Tillgänglig för nya möjligheter", heroHi:"Hej, jag är", heroRole:"IT-säkerhet & webbutveckling",
+          heroH1a:"Bygger motståndskraftig,", heroH1b:"säker programvara.",
+          heroIntro:"Jag studerar IT-säkerhet och programvarutestning vid Högskolan Dalarna och utvecklar fullstackapplikationer med säkerhet integrerad genom hela utvecklingslivscykeln.",
+          heroAlt:"Milad arbetar vid sitt skrivbord på kvällen, kod på en bärbar datorskärm, varmt lampsken",
+          ctaWork:"Utforska utvalda projekt", ctaTalk:"Starta en konversation",
+          chip1:"Säker utvecklingslivscykel", chip3:"Baserad i Sverige",
+          stat1:"projekt byggda", stat2:"språk", heroSince:"Sedan 2023", fact3V:"H\u00f6gskolan Dalarna \u00b7 sedan 2023",
+          aboutTitle:"Om mig",
+          aboutP1:"Jag läser för närvarande en examen i IT-säkerhet och programvarutestning vid Högskolan Dalarna, med fokus på motståndskraftig arkitektur, Linuxadministration och etisk hackning.",
+          aboutP2:"Jag är specialiserad på att integrera säkerhet genom hela programvaruutvecklingens livscykel, vilket visas av min utveckling av krypterade meddelande-, marknadsplats- och produktivitetsapplikationer med Next.js, TypeScript, Supabase och relaterade tekniker.",
+          aboutP3:"Jag söker aktivt möjligheter att använda denna expertis i utvecklingen av säkra, högkvalitativa tekniska lösningar.",
+          fact1L:"Baserad i", fact1V:"Sverige", fact2L:"Språk", fact2V:"Svenska, engelska, arabiska",
+          fact3L:"Utbildning", fact4L:"Fokus", fact4V:"IT-säkerhet och fullstackutveckling",
+          skillsTitle:"Kompetens", skillsSub:"En kombination av kompetens inom säkerhet, utveckling och plattformar som tillämpas i kurser och egna projekt.",
+          skillGroups:["Säkerhet","Webbutveckling","Data & backend","Verktyg"],
+          projectsH:"Utvalda projekt.", projectsSub:"Fem projekt inom s\u00e4ker meddelandehantering, sociala medier, produktivitet, bokning och marknadsplatser \u2014 tre live, tv\u00e5 under utveckling.",
+          filters:{all:"Alla",apps:"Applikationer",websites:"Webbplatser",security:"Säkerhet"},
+          filtersLabel:"Projektfilter",
+          live:"Live", inDev:"Under utveckling", details:"Detaljer", visitLive:"Besök livewebbplatsen", viewPrototype:"Visa prototypen", openLive:"\u00d6ppna liveappen",
+          noDemo:"Under utveckling — ingen livedemo ännu",
+          dlgHighlights:"Höjdpunkter", dlgTech:"Teknikstack", dlgClose:"Stäng dialog",
+          dlgGallery:"Skärmbilder", lbClose:"Stäng bildvisaren", viewLarger:"Visa större:",
+          prinTitle:"Så arbetar jag",
+          prin1T:"Säkerhet genom hela livscykeln", prin1D:"Säkerhetskrav, implementation och testning hanteras genom hela utvecklingen, från arkitektur och design till driftsättning och underhåll.",
+          prin2T:"Motståndskraftig arkitektur", prin2D:"System utformas med tydliga gränser, sund datahantering och pålitlig infrastruktur, inklusive Linuxadministration och välstrukturerade backends.",
+          prin3T:"Kvalitet genom testning", prin3D:"Programvarutestning betraktas som en del av utvecklingen och stödjer pålitliga releaser och underhållbar kod.",
+          contactKicker:"Starta en konversation", contactH:"Låt oss diskutera ditt nästa projekt.",
+          contactText:"Jag söker för närvarande möjligheter inom IT-säkerhet och mjukvaruutveckling. Förfrågningar om roller, projekt eller samarbeten är välkomna.",
+          emailLabel:"Skriv till mig på", copy:"Kopiera", copied:"E-postadressen kopierad",
+          fName:"Ditt namn", fEmail:"E-postadress", fMsg:"Ditt meddelande",
+          fNamePh:"Ditt fullständiga namn", fEmailPh:"du@exempel.se", fMsgPh:"Berätta om ditt projekt, din roll eller din idé…",
+          fSend:"Skicka förfrågan", fNote:"Din e-postapp öppnas med meddelandet redo att skickas.",
+          fSubject:"Förfrågan från portföljen från ", fFrom:"Från", toastMail:"Öppnar din e-postapp…",
+          fInvalid:"Fyll i ditt namn, en giltig e-postadress och ett meddelande först.",
+          footer:"Designad & byggd av Milad. © 2026.", toTop:"Tillbaka till toppen",
+          projects:[
+            {id:"simplechat", cat:"Krypterad meddelandeapplikation", title:"SimpleChat", filter:"security", status:"live", live:"https://simplechat69.web.app",
+             statusNote:"Status: Live. En uppdatering f\u00f6rbereds som l\u00e4gger till MLS-hantering f\u00f6r flera enheter, verifiering med s\u00e4kerhetsnummer och krypterade grupper; designen f\u00f6r \u00e5terkallelse av enheter genomg\u00e5r s\u00e4kerhetsgranskning.",
+             img:"assets/img-bd40408f79.jpg", imgAlt:"SimpleChats krypterade privata chattvy: konversationslista med Global Chat och en privat konversation som visar platshållare för krypterade meddelanden", pos:"center", tech:["React","Vite","Firebase","Web Crypto API"],
+             desc:"En meddelandeapplikation som implementerar autentiserad, end-to-end-krypterad privat kommunikation med hantering av enhetsnycklar, tillsammans med ett offentligt Global Chat-rum.",
+             long:"SimpleChat är en meddelandeapplikation byggd med React för att implementera autentiserad, end-to-end-krypterad privat kommunikation. Meddelanden krypteras på klientsidan med Web Crypto API innan de skickas, så endast chiffertext överförs. Projektet omfattar användarautentisering och sessionshantering, nyckelgenerering på klientsidan och nyckelhantering mellan sessioner.",
+             high:["End-to-end-krypterade privata meddelanden med enhetsnycklar och en återställningsfras","Offentlig Global Chat vid sidan av privata konversationer","Bilddelning, skrivindikatorer och användarsökning via användarnamn eller e-post","Användarprofiler, blockering och säkerhetsinställningar för kontohälsa","Inloggning med Google, telefonnummer och e-post med ljust och mörkt tema","MLS-stöd för flera enheter, verifiering med säkerhetsnummer och krypterade grupper under förberedelse"],
+             gallery:[
+               {src:"assets/img-bd40408f79.jpg", alt:"SimpleChats krypterade privata chattvy: konversationslista med användarsökning och Global Chat, och en privat konversation som visar platshållare för krypterade meddelanden", cap:"Krypterad privat chatt"},
+               {src:"assets/img-4afe348c7e.jpg", alt:"SimpleChats säkerhetsinställningar: aktiv end-to-end-krypteringsnyckel på den här enheten och avsnittet MLS-enheter (experimentellt)", cap:"Säkerhetsinställningar (kommande version)"},
+               {src:"assets/img-6e1fe583c8.jpg", alt:"SimpleChats konversationslista med de krypterade grupperna G-Test och G-Test2 och ett MLS-krypterat meddelande, bredvid en öppen konversation", cap:"Krypterade grupper (kommande version)"},
+               {src:"assets/img-84be1f43fa.jpg", alt:"SimpleChats inloggningsskärm i datorbredd i ljust tema: ett centrerat inloggningskort med Fortsätt med Google, Fortsätt med telefonnummer samt fält för e-post och lösenord", cap:"Inloggning, dator"},
+               {src:"assets/img-e6c373e80c.png", alt:"SimpleChats inloggningsskärm på mobilen i mörkt tema: Fortsätt med Google, Fortsätt med telefonnummer samt fält för e-post och lösenord", cap:"Inloggning, mobil (mörkt tema)"}
+             ]},
+            {id:"happybit", cat:"Social plattform", title:"HappyBit", filter:"apps", status:"live", live:"https://happy-bit.vercel.app",
+             img:"assets/img-2c4b25cb87.png", imgAlt:"Skärmbild av sociala appen HappyBits hemflöde med inläggsskapare och ett fotoinlägg", tech:["Next.js","Firebase","Cloudinary"],
+             desc:"En social webbapplikation med hemflöde, foto- och videoinlägg, grupper, aviseringar, privata meddelanden, användarprofiler och en inbyggd AI-assistent.",
+             long:"HappyBit är en social webbapp byggd kring ett hemflöde där användare delar text-, foto- och videoinlägg. Runt flödet finns grupper, aviseringar och användarprofiler med följare, tillsammans med privata meddelanden och en inbyggd AI-assistent. Appen är byggd med Next.js och Firebase och använder Cloudinary för mediehantering — uppladdning, lagring och leverans — så att foto- och videoinlägg förblir snabba, och layouten anpassar sig från en bred datorvy till en kompakt mobilvy.",
+             high:["Hemflöde med foto- och videoinlägg","Grupper, aviseringar och användarprofiler","Privata meddelanden och AI-assistentfunktioner","Responsiva gränssnitt för dator och mobil"],
+             gallery:[
+               {src:"assets/img-c13600bbc8.png", alt:"HappyBit på datorn: sidomeny med grupper, hem, sök, aviseringar och meddelanden, en inläggsskapare och ett fotoinlägg i flödet", cap:"Flöde på datorn"},
+               {src:"assets/img-ca6d030dfb.jpg", alt:"HappyBit på mobilen: en användarprofil med antal inlägg, följare och följda konton ovanför ett fotoinlägg", cap:"Profil på mobilen"}
+             ]},
+            {id:"milado", cat:"Produktivitetsapplikation", title:"MilaDo", filter:"apps", status:"live", openLive:true, live:"https://milado-app.vercel.app/",
+             statusNote:"Status: Live och under aktiv utveckling. Konton, MFA och datakontroller \u00e4r lanserade; en demo utan konto f\u00f6rbereds.",
+             img:"assets/img-da938349ad.png", imgAlt:"Sk\u00e4rmbild av MilaDos arbetsytas tavla med uppgiftskolumnerna Att g\u00f6ra, P\u00e5g\u00e5ende och Slutf\u00f6rda", tech:["React","Express","Supabase","PostgreSQL","Google Gemini API"],
+             desc:"En fullstack-uppgiftsarbetsyta, live och under aktiv utveckling, med vyer f\u00f6r tavla, lista och tidslinje, snabb till\u00e4ggning med naturligt spr\u00e5k, deluppgifter och valfria Gemini AI-funktioner bakom uttryckligt, servergenomdrivet samtycke.",
+             long:"MilaDo \u00e4r en live fullstack-arbetsyta f\u00f6r uppgifter: en Vite- och React-frontend p\u00e5 Vercel, en Express-backend samt Supabase Auth och PostgreSQL med radniv\u00e5s\u00e4kerhet per anv\u00e4ndare. Lanserade funktioner inkluderar konton med e-post och l\u00f6senord med l\u00f6senords\u00e5terst\u00e4llning, TOTP-flerfaktorsautentisering med stegvis verifiering f\u00f6r k\u00e4nsliga \u00e4ndringar och kontoradering med l\u00f6senordsbekr\u00e4ftelse. Arbetsytan erbjuder vyer f\u00f6r tavla, lista och tidslinje, snabb till\u00e4ggning med naturligt spr\u00e5k, deluppgifter samt prioriteringar och kategorier, med JSON-export och -import med val mellan ers\u00e4tt och sl\u00e5 samman. Valfria Google Gemini AI-funktioner \u2014 uppdelning av uppgifter, insikter och r\u00f6st-till-uppgift \u2014 styrs av uttryckligt, servergenomdrivet AI-samtycke, och sidorna f\u00f6r integritet och villkor beskriver det verkliga datafl\u00f6det med en komplett lista \u00f6ver GDPR-r\u00e4ttigheter. Appen \u00e4r h\u00e4rdad med hastighetsbegr\u00e4nsning baserad p\u00e5 verkliga klient-IP-adresser och en fast Content-Security-Policy, med en automatiserad testsvit p\u00e5 35 tester och CI. Ett g\u00e4stdemol\u00e4ge med en landningssida f\u00f6r utloggade \u00e4r byggt och under granskning, s\u00e5 en demo utan konto f\u00f6rbereds och \u00e4r \u00e4nnu inte live.",
+             high:["Konton med e-post och l\u00f6senord med l\u00f6senords\u00e5terst\u00e4llning, plus TOTP-MFA med stegvis verifiering","Tavla-, lista- och tidslinjevyer med deluppgifter, prioriteringar och kategorier","Snabb till\u00e4ggning med naturligt spr\u00e5k och JSON-export/import med ers\u00e4tt eller sl\u00e5 samman","Valfria Gemini AI-funktioner bakom uttryckligt, servergenomdrivet AI-samtycke","Kontoradering med l\u00f6senordsbekr\u00e4ftelse och radniv\u00e5s\u00e4kerhet per anv\u00e4ndare","Hastighetsbegr\u00e4nsning, fast Content-Security-Policy och 35 automatiserade tester med CI","En demo utan konto f\u00f6rbereds"],
+             gallery:[
+               {src:"assets/img-da938349ad.png", alt:"MilaDos arbetsytas tavla med kolumnerna Att g\u00f6ra, P\u00e5g\u00e5ende och Slutf\u00f6rda, uppgiftskort, prioritetsfilter och f\u00e4ltet f\u00f6r snabb till\u00e4ggning", cap:"Arbetsytans tavla"},
+               {src:"assets/img-51eb710f39.jpg", alt:"MilaDo p\u00e5 mobilen: arbetsytans tavla med uppgiftskort, prioritetsfilter, f\u00e4ltet f\u00f6r snabb till\u00e4ggning och bottennavigering med Tavla, Tidslinje, Ny uppgift och Inst\u00e4llningar", cap:"Arbetsyta p\u00e5 mobilen"}
+             ]},
+            {id:"barberare", cat:"Kundwebbplats f\u00f6r bokning", title:"Barberare Osama", filter:"websites", status:null, live:null, statusNote:"Kundprojekt: webbplats och bokningsfl\u00f6de byggda f\u00f6r en lokal barberarsalong.",
+             img:"assets/img-bc4a4965ec.webp", imgAlt:"Skärmbild av barberarsalongen Barberare Osamas webbplats", tech:["React","Tailwind CSS","Supabase","Render"],
+             desc:"En webbplats och ett system för tidsbokning online för en barberarsalong i Borlänge, Sverige, med serviceinformation och ett strukturerat bokningsflöde.",
+             long:"Barberare Osama är webbplatsen och systemet för tidsbokning online för en barberarsalong i Borlänge, Sverige. Besökare kan bläddra bland tjänster och priser och sedan boka en tid genom ett strukturerat flöde, med bokningsdata hanterad i Supabase.",
+             high:["Bokningsflöde för tidsbokning online","Presentation av tjänster och verksamhet","Datahantering med Supabase"]},
+            {id:"driveport", cat:"Prototyp av marknadsplats", title:"DrivePort", filter:"apps", status:"dev", live:null,
+             img:"assets/img-2bab548c95.webp", imgAlt:"Skärmbild av en fordonsannons på DrivePort (demodata)", tech:["Next.js","Express","TypeScript","PostgreSQL","Prisma"],
+             desc:"En prototyp av en fordonsmarknadsplats med sökbara annonser, handlarprofiler och ett slutet flöde för transportförfrågningar. Skärmbilderna visar demodata.",
+             long:"DrivePort är en prototyp av en fordonsmarknadsplats byggd med Next.js, Express, TypeScript och PostgreSQL med Prisma. Den har sökbara annonser, handlarprofiler och ett slutet flöde för transportförfrågningar för att flytta fordon mellan säljare och köpare. Projektet är under utveckling och har ingen livedemo ännu; skärmbilderna visar demodata.",
+             high:["Sökbara fordonsannonser","Handlarprofiler","Arbetsflöde för transportförfrågningar"]}
+          ]
+        },
+        ar:{
+          skip:"تخطَّ إلى المحتوى", navAbout:"نبذة عني", navSkills:"المهارات", navProjects:"المشاريع", navContact:"تواصل", navTalk:"لنبدأ الحديث",
+          menuOpen:"فتح القائمة", menuClose:"إغلاق القائمة",
+          badge:"متاح لفرص جديدة", heroHi:"مرحبًا، أنا", heroRole:"أمن المعلومات وتطوير الويب",
+          heroH1a:"بناء برمجيات مرنة،", heroH1b:"وآمنة.",
+          heroIntro:"أنا طالب في أمن المعلومات واختبار البرمجيات في جامعة دالارنا (Högskolan Dalarna)، أطوّر تطبيقات متكاملة مع دمج الأمان في جميع مراحل دورة حياة تطوير البرمجيات.",
+          heroAlt:"ميلاد يعمل على مكتبه مساءً، شيفرة برمجية على شاشة الحاسوب المحمول، وإضاءة مصباح دافئة",
+          ctaWork:"استكشف أعمالًا مختارة", ctaTalk:"ابدأ محادثة",
+          chip1:"دورة حياة تطوير آمنة", chip3:"مقيم في السويد",
+          stat1:"مشاريع منجزة", stat2:"لغات", heroSince:"\u0645\u0646\u0630 2023", fact3V:"\u062c\u0627\u0645\u0639\u0629 \u062f\u0627\u0644\u0627\u0631\u0646\u0627 (H\u00f6gskolan Dalarna) \u00b7 \u0645\u0646\u0630 2023",
+          aboutTitle:"نبذة عني",
+          aboutP1:"أدرس حاليًا للحصول على درجة في أمن المعلومات واختبار البرمجيات في جامعة دالارنا (Högskolan Dalarna)، مع التركيز على البنية المرنة وإدارة لينكس والاختراق الأخلاقي.",
+          aboutP2:"أتخصص في دمج الأمان عبر كامل دورة حياة تطوير البرمجيات، ويتجلى ذلك في تطويري لتطبيقات مراسلة مشفرة وأسواق وتطبيقات إنتاجية باستخدام Next.js وTypeScript وSupabase وتقنيات ذات صلة.",
+          aboutP3:"أبحث بنشاط عن فرص لتوظيف هذه الخبرة في تطوير حلول تقنية آمنة وعالية الجودة.",
+          fact1L:"مقيم في", fact1V:"السويد", fact2L:"اللغات", fact2V:"السويدية، الإنجليزية، العربية",
+          fact3L:"التعليم", fact4L:"التركيز", fact4V:"أمن المعلومات والتطوير المتكامل",
+          skillsTitle:"المهارات", skillsSub:"مزيج من مهارات الأمان والتطوير والمنصات، مطبّقة في الدراسة الجامعية والمشاريع المستقلة.",
+          skillGroups:["الأمان","تطوير الويب","البيانات والخادم الخلفي","الأدوات"],
+          projectsH:"أعمال مختارة.", projectsSub:"\u062e\u0645\u0633\u0629 \u0645\u0634\u0627\u0631\u064a\u0639 \u0641\u064a \u0627\u0644\u0645\u0631\u0627\u0633\u0644\u0629 \u0627\u0644\u0622\u0645\u0646\u0629 \u0648\u0627\u0644\u062a\u0648\u0627\u0635\u0644 \u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639\u064a \u0648\u0627\u0644\u0625\u0646\u062a\u0627\u062c\u064a\u0629 \u0648\u0627\u0644\u062d\u062c\u0632 \u0648\u0627\u0644\u0623\u0633\u0648\u0627\u0642 \u2014 \u062b\u0644\u0627\u062b\u0629 \u0645\u062a\u0627\u062d\u0629 \u0627\u0644\u0622\u0646 \u0648\u0627\u062b\u0646\u0627\u0646 \u0642\u064a\u062f \u0627\u0644\u062a\u0637\u0648\u064a\u0631.",
+          filters:{all:"الكل",apps:"التطبيقات",websites:"مواقع الويب",security:"الأمان"},
+          filtersLabel:"عوامل تصفية المشاريع",
+          live:"متاح الآن", inDev:"قيد التطوير", details:"التفاصيل", visitLive:"زيارة الموقع المباشر", viewPrototype:"عرض النموذج الأولي", openLive:"\u0641\u062a\u062d \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0627\u0644\u0645\u0628\u0627\u0634\u0631",
+          noDemo:"قيد التطوير — لا توجد نسخة تجريبية بعد",
+          dlgHighlights:"أبرز النقاط", dlgTech:"التقنيات المستخدمة", dlgClose:"إغلاق الحوار",
+          dlgGallery:"لقطات الشاشة", lbClose:"إغلاق عارض الصور", viewLarger:"عرض بحجم أكبر:",
+          prinTitle:"كيف أعمل",
+          prin1T:"الأمان عبر دورة الحياة", prin1D:"تُعالج متطلبات الأمان وتنفيذه واختباره طوال عملية التطوير، من البنية والتصميم إلى النشر والصيانة.",
+          prin2T:"بنية مرنة", prin2D:"تُصمّم الأنظمة بحدود واضحة ومعالجة سليمة للبيانات وبنية تحتية موثوقة، تشمل إدارة لينكس وخوادم خلفية منظّمة جيدًا.",
+          prin3T:"الجودة من خلال الاختبار", prin3D:"يُعامَل اختبار البرمجيات كجزء من التطوير، بما يدعم إصدارات موثوقة وشيفرة قابلة للصيانة.",
+          contactKicker:"ابدأ محادثة", contactH:"لنناقش مشروعك القادم.",
+          contactText:"أبحث حاليًا عن فرص في أمن المعلومات وتطوير البرمجيات. أرحّب بالاستفسارات المتعلقة بالأدوار والمشاريع والتعاون.",
+          emailLabel:"راسلني على", copy:"نسخ", copied:"تم نسخ البريد الإلكتروني",
+          fName:"اسمك", fEmail:"عنوان البريد الإلكتروني", fMsg:"رسالتك",
+          fNamePh:"اسمك الكامل", fEmailPh:"you@example.com", fMsgPh:"حدّثني عن مشروعك أو الدور أو فكرتك…",
+          fSend:"أرسل الاستفسار", fNote:"سيُفتح تطبيق بريدك ورسالتك جاهزة للإرسال.",
+          fSubject:"استفسار من الموقع من ", fFrom:"من", toastMail:"جارٍ فتح تطبيق البريد…",
+          fInvalid:"يرجى ملء الاسم وبريد إلكتروني صالح ورسالة أولًا.",
+          footer:"صمّمه وبناه ميلاد. © 2026.", toTop:"العودة إلى الأعلى",
+          projects:[
+            {id:"simplechat", cat:"تطبيق مراسلة مشفّرة", title:"SimpleChat", filter:"security", status:"live", live:"https://simplechat69.web.app",
+             statusNote:"\u0627\u0644\u062d\u0627\u0644\u0629: \u0645\u062a\u0627\u062d \u0627\u0644\u0622\u0646. \u064a\u062c\u0631\u064a \u0625\u0639\u062f\u0627\u062f \u062a\u062d\u062f\u064a\u062b \u064a\u0636\u064a\u0641 \u0625\u062f\u0627\u0631\u0629 MLS \u0645\u062a\u0639\u062f\u062f\u0629 \u0627\u0644\u0623\u062c\u0647\u0632\u0629\u060c \u0648\u0627\u0644\u062a\u062d\u0642\u0642 \u0628\u0631\u0642\u0645 \u0627\u0644\u0623\u0645\u0627\u0646\u060c \u0648\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0627\u062a \u0627\u0644\u0645\u0634\u0641\u0651\u0631\u0629\u061b \u0648\u064a\u062e\u0636\u0639 \u062a\u0635\u0645\u064a\u0645 \u0625\u0644\u063a\u0627\u0621 \u0627\u0644\u0623\u062c\u0647\u0632\u0629 \u0644\u0645\u0631\u0627\u062c\u0639\u0629 \u0623\u0645\u0646\u064a\u0629.",
+             img:"assets/img-bd40408f79.jpg", imgAlt:"عرض محادثة خاصة مشفّرة في SimpleChat: قائمة محادثات فيها Global Chat ومحادثة خاصة تُظهر عناصر نائبة للرسائل المشفّرة", pos:"center", tech:["React","Vite","Firebase","Web Crypto API"],
+             desc:"تطبيق مراسلة ينفّذ اتصالًا خاصًا موثّقًا ومشفّرًا من الطرف إلى الطرف مع إدارة مفاتيح الأجهزة، إلى جانب غرفة محادثة عامة Global Chat.",
+             long:"SimpleChat هو تطبيق مراسلة مبني بـ React لتنفيذ اتصال خاص موثّق ومشفّر من الطرف إلى الطرف. تُشفّر الرسائل على جهاز العميل باستخدام Web Crypto API قبل إرسالها، فلا ينتقل سوى النص المشفّر. ويشمل المشروع مصادقة المستخدمين وإدارة الجلسات، وتوليد المفاتيح من جانب العميل، وإدارة المفاتيح عبر الجلسات.",
+             high:["مراسلة خاصة مشفّرة من الطرف إلى الطرف بمفاتيح الأجهزة وعبارة استرداد","محادثة عامة Global Chat إلى جانب المحادثات الخاصة","مشاركة الصور ومؤشرات الكتابة والبحث عن المستخدمين باسم المستخدم أو البريد الإلكتروني","الملفات الشخصية للمستخدمين والحظر وإعدادات الأمان الخاصة بسلامة الحساب","تسجيل الدخول عبر Google ورقم الهاتف والبريد الإلكتروني مع السمتين الفاتحة والداكنة","دعم MLS متعدد الأجهزة، والتحقق برقم الأمان، والمجموعات المشفّرة قيد الإعداد"],
+             gallery:[
+               {src:"assets/img-bd40408f79.jpg", alt:"عرض محادثة خاصة مشفّرة في SimpleChat: قائمة محادثات فيها بحث عن المستخدمين وGlobal Chat، ومحادثة خاصة تُظهر عناصر نائبة للرسائل المشفّرة", cap:"محادثة خاصة مشفّرة"},
+               {src:"assets/img-4afe348c7e.jpg", alt:"إعدادات الأمان في SimpleChat: مفتاح تشفير من الطرف إلى الطرف نشط على هذا الجهاز وقسم أجهزة MLS (تجريبي)", cap:"إعدادات الأمان (إصدار قادم)"},
+               {src:"assets/img-6e1fe583c8.jpg", alt:"قائمة محادثات SimpleChat مع المجموعتين المشفّرتين G-Test وG-Test2 ورسالة مشفّرة بـ MLS، إلى جانب محادثة مفتوحة", cap:"مجموعات مشفّرة (إصدار قادم)"},
+               {src:"assets/img-84be1f43fa.jpg", alt:"شاشة تسجيل الدخول إلى SimpleChat بعرض سطح المكتب بالسمة الفاتحة: بطاقة تسجيل دخول في المنتصف فيها المتابعة عبر Google والمتابعة برقم الهاتف وحقلا البريد الإلكتروني وكلمة المرور", cap:"تسجيل الدخول، سطح المكتب"},
+               {src:"assets/img-e6c373e80c.png", alt:"شاشة تسجيل الدخول إلى SimpleChat على الجوال بالسمة الداكنة: المتابعة عبر Google والمتابعة برقم الهاتف وحقلا البريد الإلكتروني وكلمة المرور", cap:"تسجيل الدخول، الجوال (السمة الداكنة)"}
+             ]},
+            {id:"happybit", cat:"منصة اجتماعية", title:"HappyBit", filter:"apps", status:"live", live:"https://happy-bit.vercel.app",
+             img:"assets/img-2c4b25cb87.png", imgAlt:"لقطة شاشة للخلاصة الرئيسية في تطبيق HappyBit الاجتماعي مع مُنشئ المنشورات ومنشور مصوّر", tech:["Next.js","Firebase","Cloudinary"],
+             desc:"تطبيق ويب اجتماعي يضم خلاصة رئيسية ومنشورات صور وفيديو ومجموعات وإشعارات ورسائل خاصة وملفات شخصية للمستخدمين ومساعد ذكاء اصطناعي مدمجًا.",
+             long:"HappyBit هو تطبيق ويب اجتماعي يتمحور حول خلاصة رئيسية يشارك فيها المستخدمون منشورات نصية ومصوّرة ومقاطع فيديو. وحول الخلاصة توجد المجموعات والإشعارات والملفات الشخصية للمستخدمين مع المتابِعين، إلى جانب الرسائل الخاصة ومساعد ذكاء اصطناعي مدمج. بُني التطبيق بـ Next.js وFirebase، ويستخدم Cloudinary لإدارة الوسائط — الرفع والتخزين والتوصيل — لتبقى منشورات الصور والفيديو سريعة، ويتكيّف التخطيط من عرض سطح مكتب واسع إلى عرض جوال مدمج.",
+             high:["خلاصة رئيسية مع نشر الصور والفيديو","المجموعات والإشعارات والملفات الشخصية للمستخدمين","رسائل خاصة وميزات مساعد ذكاء اصطناعي","واجهات متجاوبة لسطح المكتب والجوال"],
+             gallery:[
+               {src:"assets/img-c13600bbc8.png", alt:"HappyBit على سطح المكتب: قائمة جانبية فيها المجموعات والرئيسية والبحث والإشعارات والرسائل، ومُنشئ منشورات ومنشور مصوّر في الخلاصة", cap:"خلاصة سطح المكتب"},
+               {src:"assets/img-ca6d030dfb.jpg", alt:"HappyBit على الجوال: صفحة ملف شخصي لمستخدم تُظهر عدد المنشورات والمتابِعين ومن يُتابَعون فوق منشور مصوّر", cap:"الملف الشخصي على الجوال"}
+             ]},
+            {id:"milado", cat:"\u062a\u0637\u0628\u064a\u0642 \u0625\u0646\u062a\u0627\u062c\u064a\u0629", title:"MilaDo", filter:"apps", status:"live", openLive:true, live:"https://milado-app.vercel.app/",
+             statusNote:"\u0627\u0644\u062d\u0627\u0644\u0629: \u0645\u062a\u0627\u062d \u0627\u0644\u0622\u0646 \u0648\u0642\u064a\u062f \u0627\u0644\u062a\u0637\u0648\u064a\u0631 \u0627\u0644\u0646\u0634\u0637. \u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a \u0648\u0627\u0644\u0645\u0635\u0627\u062f\u0642\u0629 \u0645\u062a\u0639\u062f\u062f\u0629 \u0627\u0644\u0639\u0648\u0627\u0645\u0644 \u0648\u0639\u0646\u0627\u0635\u0631 \u0627\u0644\u062a\u062d\u0643\u0645 \u0641\u064a \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0645\u0646\u0634\u0648\u0631\u0629\u061b \u0648\u064a\u062c\u0631\u064a \u0625\u0639\u062f\u0627\u062f \u0646\u0633\u062e\u0629 \u062a\u062c\u0631\u064a\u0628\u064a\u0629 \u062f\u0648\u0646 \u062d\u0633\u0627\u0628.",
+             img:"assets/img-da938349ad.png", imgAlt:"\u0644\u0642\u0637\u0629 \u0634\u0627\u0634\u0629 \u0644\u0644\u0648\u062d\u0629 \u0645\u0633\u0627\u062d\u0629 \u0639\u0645\u0644 MilaDo \u0645\u0639 \u0623\u0639\u0645\u062f\u0629 \u0627\u0644\u0645\u0647\u0627\u0645: \u0644\u0644\u062a\u0646\u0641\u064a\u0630 \u0648\u0642\u064a\u062f \u0627\u0644\u062a\u0646\u0641\u064a\u0630 \u0648\u0627\u0644\u0645\u0643\u062a\u0645\u0644\u0629", tech:["React","Express","Supabase","PostgreSQL","Google Gemini API"],
+             desc:"\u0645\u0633\u0627\u062d\u0629 \u0639\u0645\u0644 \u0645\u0647\u0627\u0645 \u0645\u062a\u0643\u0627\u0645\u0644\u0629\u060c \u0645\u062a\u0627\u062d\u0629 \u0627\u0644\u0622\u0646 \u0648\u0642\u064a\u062f \u0627\u0644\u062a\u0637\u0648\u064a\u0631 \u0627\u0644\u0646\u0634\u0637\u060c \u062a\u0636\u0645 \u0639\u0631\u0648\u0636 \u0627\u0644\u0644\u0648\u062d\u0629 \u0648\u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0648\u0627\u0644\u062e\u0637 \u0627\u0644\u0632\u0645\u0646\u064a\u060c \u0648\u0625\u0636\u0627\u0641\u0629 \u0633\u0631\u064a\u0639\u0629 \u0628\u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0637\u0628\u064a\u0639\u064a\u0629\u060c \u0648\u0645\u0647\u0627\u0645 \u0641\u0631\u0639\u064a\u0629\u060c \u0648\u0645\u064a\u0632\u0627\u062a Gemini AI \u0627\u062e\u062a\u064a\u0627\u0631\u064a\u0629 \u062e\u0644\u0641 \u0645\u0648\u0627\u0641\u0642\u0629 \u0635\u0631\u064a\u062d\u0629 \u064a\u0641\u0631\u0636\u0647\u0627 \u0627\u0644\u062e\u0627\u062f\u0645.",
+             long:"MilaDo \u0647\u064a \u0645\u0633\u0627\u062d\u0629 \u0639\u0645\u0644 \u0645\u0647\u0627\u0645 \u0645\u062a\u0643\u0627\u0645\u0644\u0629 \u0648\u0645\u062a\u0627\u062d\u0629 \u0627\u0644\u0622\u0646: \u0648\u0627\u062c\u0647\u0629 Vite \u0648React \u0639\u0644\u0649 Vercel\u060c \u0648\u062e\u0627\u062f\u0645 \u062e\u0644\u0641\u064a Express\u060c \u0648Supabase Auth \u0648PostgreSQL \u0645\u0639 \u0633\u064a\u0627\u0633\u0627\u062a \u0623\u0645\u0627\u0646 \u0639\u0644\u0649 \u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u0635\u0641 \u0644\u0643\u0644 \u0645\u0633\u062a\u062e\u062f\u0645 (row-level security). \u062a\u0634\u0645\u0644 \u0627\u0644\u0645\u064a\u0632\u0627\u062a \u0627\u0644\u0645\u0646\u0634\u0648\u0631\u0629 \u062d\u0633\u0627\u0628\u0627\u062a \u0628\u0627\u0644\u0628\u0631\u064a\u062f \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a \u0648\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0645\u0639 \u0627\u0633\u062a\u0639\u0627\u062f\u0629 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631\u060c \u0648\u0645\u0635\u0627\u062f\u0642\u0629 \u0645\u062a\u0639\u062f\u062f\u0629 \u0627\u0644\u0639\u0648\u0627\u0645\u0644 TOTP \u0645\u0639 \u062a\u062d\u0642\u0642 \u0625\u0636\u0627\u0641\u064a \u0639\u0646\u062f \u0627\u0644\u062a\u063a\u064a\u064a\u0631\u0627\u062a \u0627\u0644\u062d\u0633\u0627\u0633\u0629\u060c \u0648\u062d\u0630\u0641 \u0627\u0644\u062d\u0633\u0627\u0628 \u0645\u0639 \u062a\u0623\u0643\u064a\u062f \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631. \u062a\u0648\u0641\u0631 \u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0645\u0644 \u0639\u0631\u0648\u0636 \u0627\u0644\u0644\u0648\u062d\u0629 \u0648\u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0648\u0627\u0644\u062e\u0637 \u0627\u0644\u0632\u0645\u0646\u064a\u060c \u0648\u0625\u0636\u0627\u0641\u0629 \u0633\u0631\u064a\u0639\u0629 \u0628\u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0637\u0628\u064a\u0639\u064a\u0629\u060c \u0648\u0645\u0647\u0627\u0645 \u0641\u0631\u0639\u064a\u0629\u060c \u0648\u0623\u0648\u0644\u0648\u064a\u0627\u062a \u0648\u0641\u0626\u0627\u062a\u060c \u0645\u0639 \u062a\u0635\u062f\u064a\u0631 \u0648\u0627\u0633\u062a\u064a\u0631\u0627\u062f JSON \u0628\u062e\u064a\u0627\u0631 \u0627\u0644\u0627\u0633\u062a\u0628\u062f\u0627\u0644 \u0623\u0648 \u0627\u0644\u062f\u0645\u062c. \u0645\u064a\u0632\u0627\u062a Google Gemini AI \u0627\u0644\u0627\u062e\u062a\u064a\u0627\u0631\u064a\u0629 \u2014 \u062a\u0641\u0643\u064a\u0643 \u0627\u0644\u0645\u0647\u0627\u0645 \u0648\u0627\u0644\u0631\u0624\u0649 \u0648\u0627\u0644\u062a\u062d\u0648\u064a\u0644 \u0627\u0644\u0635\u0648\u062a\u064a \u0625\u0644\u0649 \u0645\u0647\u0627\u0645 \u2014 \u0645\u062d\u0643\u0648\u0645\u0629 \u0628\u0645\u0648\u0627\u0641\u0642\u0629 \u0635\u0631\u064a\u062d\u0629 \u0639\u0644\u0649 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a \u064a\u0641\u0631\u0636\u0647\u0627 \u0627\u0644\u062e\u0627\u062f\u0645\u060c \u0648\u062a\u0635\u0641 \u0635\u0641\u062d\u062a\u0627 \u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629 \u0648\u0627\u0644\u0634\u0631\u0648\u0637 \u062a\u062f\u0641\u0642 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u062d\u0642\u064a\u0642\u064a \u0645\u0639 \u0642\u0627\u0626\u0645\u0629 \u0643\u0627\u0645\u0644\u0629 \u0628\u062d\u0642\u0648\u0642 GDPR. \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0645\u062d\u0645\u064a \u0628\u062a\u062d\u062f\u064a\u062f \u0644\u0644\u0645\u0639\u062f\u0644 (rate limiting) \u064a\u0639\u062a\u0645\u062f \u0639\u0644\u0649 \u0639\u0646\u0627\u0648\u064a\u0646 IP \u0627\u0644\u062d\u0642\u064a\u0642\u064a\u0629 \u0644\u0644\u0639\u0645\u0644\u0627\u0621 \u0648Content-Security-Policy \u0645\u062b\u0628\u0651\u062a\u0629\u060c \u0648\u0645\u062f\u0639\u0648\u0645 \u0628\u0645\u062c\u0645\u0648\u0639\u0629 \u0627\u062e\u062a\u0628\u0627\u0631\u0627\u062a \u0622\u0644\u064a\u0629 \u0645\u0646 35 \u0627\u062e\u062a\u0628\u0627\u0631\u064b\u0627 \u0648CI. \u0648\u0636\u0639 \u062a\u062c\u0631\u064a\u0628\u064a \u0644\u0644\u0636\u064a\u0648\u0641 \u0645\u0639 \u0635\u0641\u062d\u0629 \u0647\u0628\u0648\u0637 \u0644\u0644\u0645\u0633\u062a\u062e\u062f\u0645\u064a\u0646 \u063a\u064a\u0631 \u0627\u0644\u0645\u0633\u062c\u0644\u064a\u0646 \u0645\u0628\u0646\u064a \u0648\u0642\u064a\u062f \u0627\u0644\u0645\u0631\u0627\u062c\u0639\u0629\u060c \u0644\u0630\u0627 \u0641\u0625\u0646 \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u062a\u062c\u0631\u064a\u0628\u064a\u0629 \u062f\u0648\u0646 \u062d\u0633\u0627\u0628 \u0642\u064a\u062f \u0627\u0644\u0625\u0639\u062f\u0627\u062f \u0648\u0644\u064a\u0633\u062a \u0645\u062a\u0627\u062d\u0629 \u0628\u0639\u062f.",
+             high:["\u062d\u0633\u0627\u0628\u0627\u062a \u0628\u0627\u0644\u0628\u0631\u064a\u062f \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a \u0648\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0645\u0639 \u0627\u0633\u062a\u0639\u0627\u062f\u0629 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631\u060c \u0648\u0645\u0635\u0627\u062f\u0642\u0629 TOTP \u0645\u062a\u0639\u062f\u062f\u0629 \u0627\u0644\u0639\u0648\u0627\u0645\u0644 \u0645\u0639 \u062a\u062d\u0642\u0642 \u0625\u0636\u0627\u0641\u064a","\u0639\u0631\u0648\u0636 \u0627\u0644\u0644\u0648\u062d\u0629 \u0648\u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0648\u0627\u0644\u062e\u0637 \u0627\u0644\u0632\u0645\u0646\u064a \u0645\u0639 \u0645\u0647\u0627\u0645 \u0641\u0631\u0639\u064a\u0629 \u0648\u0623\u0648\u0644\u0648\u064a\u0627\u062a \u0648\u0641\u0626\u0627\u062a","\u0625\u0636\u0627\u0641\u0629 \u0633\u0631\u064a\u0639\u0629 \u0628\u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0637\u0628\u064a\u0639\u064a\u0629 \u0648\u062a\u0635\u062f\u064a\u0631/\u0627\u0633\u062a\u064a\u0631\u0627\u062f JSON \u0645\u0639 \u0627\u0644\u0627\u0633\u062a\u0628\u062f\u0627\u0644 \u0623\u0648 \u0627\u0644\u062f\u0645\u062c","\u0645\u064a\u0632\u0627\u062a Gemini AI \u0627\u062e\u062a\u064a\u0627\u0631\u064a\u0629 \u062e\u0644\u0641 \u0645\u0648\u0627\u0641\u0642\u0629 \u0635\u0631\u064a\u062d\u0629 \u064a\u0641\u0631\u0636\u0647\u0627 \u0627\u0644\u062e\u0627\u062f\u0645","\u062d\u0630\u0641 \u0627\u0644\u062d\u0633\u0627\u0628 \u0645\u0639 \u062a\u0623\u0643\u064a\u062f \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0648\u0623\u0645\u0627\u0646 \u0639\u0644\u0649 \u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u0635\u0641 \u0644\u0643\u0644 \u0645\u0633\u062a\u062e\u062f\u0645","\u062a\u062d\u062f\u064a\u062f \u0644\u0644\u0645\u0639\u062f\u0644 \u0648Content-Security-Policy \u0645\u062b\u0628\u0651\u062a\u0629 \u064835 \u0627\u062e\u062a\u0628\u0627\u0631\u064b\u0627 \u0622\u0644\u064a\u064b\u0627 \u0645\u0639 CI","\u0646\u0633\u062e\u0629 \u062a\u062c\u0631\u064a\u0628\u064a\u0629 \u062f\u0648\u0646 \u062d\u0633\u0627\u0628 \u0642\u064a\u062f \u0627\u0644\u0625\u0639\u062f\u0627\u062f"],
+             gallery:[
+               {src:"assets/img-da938349ad.png", alt:"\u0644\u0648\u062d\u0629 \u0645\u0633\u0627\u062d\u0629 \u0639\u0645\u0644 MilaDo \u062a\u064f\u0638\u0647\u0631 \u0623\u0639\u0645\u062f\u0629 \u0644\u0644\u062a\u0646\u0641\u064a\u0630 \u0648\u0642\u064a\u062f \u0627\u0644\u062a\u0646\u0641\u064a\u0630 \u0648\u0627\u0644\u0645\u0643\u062a\u0645\u0644\u0629 \u0645\u0639 \u0628\u0637\u0627\u0642\u0627\u062a \u0627\u0644\u0645\u0647\u0627\u0645 \u0648\u0645\u0631\u0634\u062d\u0627\u062a \u0627\u0644\u0623\u0648\u0644\u0648\u064a\u0629 \u0648\u062d\u0642\u0644 \u0627\u0644\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0633\u0631\u064a\u0639\u0629", cap:"\u0644\u0648\u062d\u0629 \u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0645\u0644"},
+               {src:"assets/img-51eb710f39.jpg", alt:"MilaDo \u0639\u0644\u0649 \u0627\u0644\u062c\u0648\u0627\u0644: \u0644\u0648\u062d\u0629 \u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0645\u0644 \u0645\u0639 \u0628\u0637\u0627\u0642\u0627\u062a \u0627\u0644\u0645\u0647\u0627\u0645 \u0648\u0645\u0631\u0634\u062d\u0627\u062a \u0627\u0644\u0623\u0648\u0644\u0648\u064a\u0629 \u0648\u062d\u0642\u0644 \u0627\u0644\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0633\u0631\u064a\u0639\u0629 \u0648\u0634\u0631\u064a\u0637 \u062a\u0646\u0642\u0644 \u0633\u0641\u0644\u064a \u0641\u064a\u0647 \u0627\u0644\u0644\u0648\u062d\u0629 \u0648\u0627\u0644\u062e\u0637 \u0627\u0644\u0632\u0645\u0646\u064a \u0648\u0645\u0647\u0645\u0629 \u062c\u062f\u064a\u062f\u0629 \u0648\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a", cap:"\u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0645\u0644 \u0639\u0644\u0649 \u0627\u0644\u062c\u0648\u0627\u0644"}
+             ]},
+            {id:"barberare", cat:"\u0645\u0648\u0642\u0639 \u062d\u062c\u0632 \u0644\u0639\u0645\u064a\u0644", title:"Barberare Osama", filter:"websites", status:null, live:null, statusNote:"\u0645\u0634\u0631\u0648\u0639 \u0644\u0639\u0645\u064a\u0644: \u0645\u0648\u0642\u0639 \u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a \u0648\u062a\u062f\u0641\u0642 \u062d\u062c\u0632 \u0645\u0628\u0646\u064a\u0627\u0646 \u0644\u0635\u0627\u0644\u0648\u0646 \u062d\u0644\u0627\u0642\u0629 \u0645\u062d\u0644\u064a.",
+             img:"assets/img-bc4a4965ec.webp", imgAlt:"لقطة شاشة للصفحة الرئيسية لموقع صالون Barberare Osama", tech:["React","Tailwind CSS","Supabase","Render"],
+             desc:"موقع إلكتروني ونظام لحجز المواعيد عبر الإنترنت لصالون حلاقة في بورلينغه، السويد، مع معلومات عن الخدمات وتدفق حجز منظّم.",
+             long:"Barberare Osama هو الموقع الإلكتروني ونظام حجز المواعيد عبر الإنترنت لصالون حلاقة في بورلينغه، السويد. يستطيع الزوار تصفّح الخدمات والأسعار ثم حجز موعد عبر تدفق منظّم، مع إدارة بيانات الحجز في Supabase.",
+             high:["تدفق حجز المواعيد عبر الإنترنت","عرض الخدمات والنشاط التجاري","إدارة بيانات مدعومة بـ Supabase"]},
+            {id:"driveport", cat:"نموذج أولي لسوق", title:"DrivePort", filter:"apps", status:"dev", live:null,
+             img:"assets/img-2bab548c95.webp", imgAlt:"لقطة شاشة لصفحة إعلان سيارة على DrivePort (بيانات تجريبية)", tech:["Next.js","Express","TypeScript","PostgreSQL","Prisma"],
+             desc:"نموذج أولي لسوق سيارات يضم قوائم قابلة للبحث وملفات للوكلاء وتدفقًا مغلقًا لطلبات النقل. تُظهر لقطات الشاشة بيانات تجريبية.",
+             long:"DrivePort هو نموذج أولي لسوق سيارات مبني بـ Next.js وExpress وTypeScript وPostgreSQL مع Prisma. يضم قوائم قابلة للبحث وملفات للوكلاء وتدفقًا مغلقًا لطلبات النقل لنقل السيارات بين البائعين والمشترين. المشروع قيد التطوير ولا توجد نسخة تجريبية مباشرة بعد؛ تُظهر لقطات الشاشة بيانات تجريبية.",
+             high:["قوائم سيارات قابلة للبحث","ملفات الوكلاء","سير عمل طلبات النقل"]}
+          ]
+        }
+      };
+
+      var SKILLS = [
+        {icon:"shield", items:["Networking","Firewalls","Linux Administration","Ethical Hacking","Applied Cryptography (Web Crypto API)"]},
+        {icon:"code", items:["React","Next.js","TypeScript","Tailwind CSS","Express","Firebase","Supabase"]},
+        {icon:"db", items:["PostgreSQL","Prisma","SQL","Python","Bash Scripting"]},
+        {icon:"wrench", items:["Kali Linux","Burp Suite","Wireshark","Metasploit","Git","Docker","VS Code"]}
+      ];
+      var MARQUEE = ["Ethical Hacking","Linux","Firewalls","React","Next.js","TypeScript","PostgreSQL","Supabase","Burp Suite","Wireshark","Docker","Web Crypto API","Kali Linux","Prisma"];
+
+      var lang = "en";
+      try{ var saved = localStorage.getItem("milad-lang"); if(saved && T[saved]) lang = saved; }catch(e){}
+
+      function t(){ return T[lang]; }
+      function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+      /* ============ Marquee ============ */
+      (function(){
+        var track = document.getElementById("marqueeTrack");
+        var html = MARQUEE.map(function(w){ return "<span>"+w+"</span>"; }).join("");
+        track.innerHTML = html + html;
+      })();
+
+      /* ============ Render: skills ============ */
+      function renderSkills(){
+        var grid = document.getElementById("skillsGrid");
+        grid.innerHTML = SKILLS.map(function(g,i){
+          return '<article class="skill-card reveal in"><h3><span class="skill-ic">'+IC[g.icon]+'</span>'+esc(t().skillGroups[i])+'</h3>'
+            + '<div class="chips">'+g.items.map(function(s){ return '<span class="tag">'+esc(s)+'</span>'; }).join("")+'</div></article>';
+        }).join("");
+      }
+
+      /* ============ Render: filters + projects ============ */
+      var activeFilter = "all";
+      function renderFilters(){
+        var d = t(), box = document.getElementById("filters");
+        box.setAttribute("aria-label", d.filtersLabel);
+        box.innerHTML = ["all","apps","websites","security"].map(function(k){
+          return '<button type="button" data-filter="'+k+'" aria-pressed="'+(k===activeFilter)+'">'+esc(d.filters[k])+'</button>';
+        }).join("");
+        box.querySelectorAll("button").forEach(function(b){
+          b.addEventListener("click", function(){
+            activeFilter = b.getAttribute("data-filter");
+            box.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+            applyFilter();
+          });
+        });
+      }
+      function applyFilter(){
+        document.querySelectorAll(".project-card").forEach(function(card){
+          var show = activeFilter==="all" || card.getAttribute("data-filter")===activeFilter;
+          card.classList.toggle("hide", !show);
+        });
+      }
+      function renderProjects(){
+        var d = t(), grid = document.getElementById("projectsGrid");
+        grid.innerHTML = d.projects.map(function(p){
+          var media = '<img src="'+p.img+'" alt="'+esc(p.imgAlt)+'" loading="lazy"'
+            + (p.pos ? ' style="object-position:'+p.pos+'"' : '') + ' />';
+          var status = p.status==="live" ? '<span class="p-status live">'+esc(d.live)+'</span>'
+                     : p.status==="dev" ? '<span class="p-status dev">'+esc(d.inDev)+'</span>' : "";
+          var foot = "";
+          if(p.live) foot += '<a class="p-link" href="'+p.live+'" target="_blank" rel="noopener">'+IC.ext+'<span>'+esc(p.openLive ? d.openLive : (p.prototype ? d.viewPrototype : d.visitLive))+'</span></a>';
+          foot += '<span class="p-details">'+esc(d.details)+IC.arrow+'</span>';
+          return '<article class="project-card reveal in" data-filter="'+p.filter+'" data-id="'+p.id+'" tabindex="0" role="button" aria-haspopup="dialog" aria-label="'+esc(p.title)+'">'
+            + '<div class="p-media">'+media+status+'</div>'
+            + '<div class="p-body"><div class="p-cat">'+esc(p.cat)+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p>'
+            + '<div class="p-tech">'+p.tech.map(function(x){ return '<span class="tag">'+esc(x)+'</span>'; }).join("")+'</div>'
+            + '<div class="p-foot">'+foot+'</div></div></article>';
+        }).join("");
+        grid.querySelectorAll(".project-card").forEach(function(card){
+          card.addEventListener("click", function(e){
+            if(e.target.closest("a")) return;
+            openDialog(card.getAttribute("data-id"));
+          });
+          card.addEventListener("keydown", function(e){
+            if(e.key==="Enter" || e.key===" "){ e.preventDefault(); openDialog(card.getAttribute("data-id")); }
+          });
+        });
+        applyFilter();
+      }
+
+      /* ============ Dialog ============ */
+      var dlg = document.getElementById("projectDialog");
+      function openDialog(id){
+        var d = t(), p = null;
+        d.projects.forEach(function(x){ if(x.id===id) p = x; });
+        if(!p) return;
+        var media = document.getElementById("dlgMedia");
+        media.innerHTML = '<img src="'+p.img+'" alt="'+esc(p.imgAlt)+'"'
+          + (p.pos ? ' style="object-position:'+p.pos+'"' : '') + ' />'
+          + '<button class="dlg-close" id="dlgClose" type="button" aria-label="'+esc(d.dlgClose)+'">'+IC.x+'</button>';
+        document.getElementById("dlgCat").textContent = p.cat;
+        document.getElementById("dlgTitle").textContent = p.title;
+        document.getElementById("dlgDesc").textContent = p.long;
+        var stEl = document.getElementById("dlgStatus");
+        if(p.statusNote){ stEl.textContent = p.statusNote; stEl.hidden = false; } else { stEl.textContent = ""; stEl.hidden = true; }
+        var gWrap = document.getElementById("dlgGalleryWrap");
+        var gBox = document.getElementById("dlgGallery");
+        if(p.gallery && p.gallery.length){
+          document.getElementById("dlgGalleryTitle").textContent = d.dlgGallery;
+          gBox.innerHTML = p.gallery.map(function(g){
+            return '<figure class="gal-item"><button type="button" class="gal-btn" data-src="'+g.src+'" data-alt="'+esc(g.alt)+'" data-cap="'+esc(g.cap)+'" aria-label="'+esc(d.viewLarger+" "+g.cap)+'">'
+              + '<img src="'+g.src+'" alt="'+esc(g.alt)+'" loading="lazy" /></button>'
+              + '<figcaption>'+esc(g.cap)+'</figcaption></figure>';
+          }).join("");
+          gBox.querySelectorAll(".gal-btn").forEach(function(b){
+            b.addEventListener("click", function(){
+              openLightbox(b.getAttribute("data-src"), b.getAttribute("data-alt"), b.getAttribute("data-cap"));
+            });
+          });
+          gWrap.hidden = false;
+        } else {
+          gBox.innerHTML = "";
+          gWrap.hidden = true;
+        }
+        document.getElementById("dlgHigh").innerHTML = p.high.map(function(h){ return '<li>'+IC.check+'<span>'+esc(h)+'</span></li>'; }).join("");
+        document.getElementById("dlgTech").innerHTML = p.tech.map(function(x){ return '<span class="tag">'+esc(x)+'</span>'; }).join("");
+        var act = document.getElementById("dlgActions");
+        if(p.live){
+          act.innerHTML = '<a class="btn btn-primary" href="'+p.live+'" target="_blank" rel="noopener">'+IC.ext+'<span>'+esc(p.openLive ? d.openLive : (p.prototype ? d.viewPrototype : d.visitLive))+'</span></a>';
+        } else if(p.status==="dev"){
+          act.innerHTML = '<span class="dlg-note">'+IC.clock+'<span>'+esc(d.noDemo)+'</span></span>';
+        } else { act.innerHTML = ""; }
+        document.getElementById("dlgClose").addEventListener("click", function(){ dlg.close(); });
+        if(typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open","");
+      }
+      dlg.addEventListener("click", function(e){ if(e.target===dlg) dlg.close(); });
+
+      /* ============ Lightbox ============ */
+      var lb = document.getElementById("lightbox");
+      function openLightbox(src, alt, cap){
+        var img = document.getElementById("lbImg");
+        img.src = src; img.alt = alt || "";
+        document.getElementById("lbCap").textContent = cap || "";
+        document.getElementById("lbClose").setAttribute("aria-label", t().lbClose);
+        if(typeof lb.showModal === "function") lb.showModal(); else lb.setAttribute("open","");
+      }
+      document.getElementById("lbClose").addEventListener("click", function(){ lb.close(); });
+      lb.addEventListener("click", function(e){ if(e.target===lb) lb.close(); });
+
+      /* ============ Language ============ */
+      function applyLang(l){
+        lang = l;
+        try{ localStorage.setItem("milad-lang", l); }catch(e){}
+        document.documentElement.lang = l;
+        document.documentElement.dir = (l==="ar") ? "rtl" : "ltr";
+        var d = t();
+        document.querySelectorAll("[data-i18n]").forEach(function(el){
+          var k = el.getAttribute("data-i18n"); if(d[k] != null) el.textContent = d[k];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+          var k = el.getAttribute("data-i18n-html"); if(d[k] != null) el.innerHTML = d[k];
+        });
+        document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+          var k = el.getAttribute("data-i18n-ph"); if(d[k] != null) el.setAttribute("placeholder", d[k]);
+        });
+        document.querySelectorAll("[data-i18n-alt]").forEach(function(el){
+          var k = el.getAttribute("data-i18n-alt"); if(d[k] != null) el.setAttribute("alt", d[k]);
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+          var k = el.getAttribute("data-i18n-aria"); if(d[k] != null) el.setAttribute("aria-label", d[k]);
+        });
+        document.querySelectorAll(".lang-switch button").forEach(function(b){
+          b.setAttribute("aria-pressed", b.getAttribute("data-lang")===l ? "true" : "false");
+        });
+        document.getElementById("burger").setAttribute("aria-label", menuOpen ? d.menuClose : d.menuOpen);
+        renderSkills(); renderFilters(); renderProjects();
+      }
+      document.querySelectorAll(".lang-switch button").forEach(function(b){
+        b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang")); });
+      });
+
+      /* ============ Mobile menu ============ */
+      var menuOpen = false;
+      var burger = document.getElementById("burger");
+      var menu = document.getElementById("mobileMenu");
+      function setMenu(open){
+        menuOpen = open;
+        menu.classList.toggle("open", open);
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+        burger.setAttribute("aria-label", open ? t().menuClose : t().menuOpen);
+        burger.innerHTML = open ? IC.x.replace("<svg", '<svg width="22" height="22"')
+          : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>';
+      }
+      burger.addEventListener("click", function(){ setMenu(!menuOpen); });
+      menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+      document.addEventListener("keydown", function(e){
+        if(e.key==="Escape"){ if(menuOpen) setMenu(false); }
+      });
+
+      /* ============ Toast ============ */
+      var toastTimer = null;
+      function toast(msg){
+        var el = document.getElementById("toast");
+        document.getElementById("toastText").textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 3200);
+      }
+
+      /* ============ Copy email ============ */
+      document.getElementById("copyEmail").addEventListener("click", function(){
+        function done(){ toast(t().copied); }
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(EMAIL).then(done, function(){ fallback(); });
+        } else fallback();
+        function fallback(){
+          var ta = document.createElement("textarea");
+          ta.value = EMAIL; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try{ document.execCommand("copy"); done(); }catch(e){}
+          document.body.removeChild(ta);
+        }
+      });
+
+      /* ============ Contact form -> mailto ============ */
+      document.getElementById("contactForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        var name = document.getElementById("fName").value.trim();
+        var email = document.getElementById("fEmail").value.trim();
+        var msg = document.getElementById("fMsg").value.trim();
+        var d = t();
+        if(!name || !msg || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ toast(d.fInvalid); return; }
+        var subject = encodeURIComponent(d.fSubject + name);
+        var body = encodeURIComponent(msg + "\n\n— " + d.fFrom + ": " + name + " (" + email + ")");
+        toast(d.toastMail);
+        var a = document.createElement("a");
+        a.href = "mailto:" + EMAIL + "?subject=" + subject + "&body=" + body;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      });
+
+      /* ============ Scroll reveal ============ */
+      var revealIO = null;
+      function revealAll(){
+        document.querySelectorAll(".reveal:not(.in)").forEach(function(el){ el.classList.add("in"); });
+      }
+      if("IntersectionObserver" in window && !reduced){
+        revealIO = new IntersectionObserver(function(entries){
+          entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); revealIO.unobserve(en.target); } });
+        }, {threshold:.12});
+        document.querySelectorAll(".reveal").forEach(function(el){ revealIO.observe(el); });
+        /* Safety net: content must never stay hidden if reveal triggers are missed. */
+        setTimeout(revealAll, 1200);
+      } else {
+        revealAll();
+      }
+
+      /* ============ Active nav highlighting ============ */
+      var navMap = {};
+      document.querySelectorAll("[data-nav]").forEach(function(a){ navMap[a.getAttribute("data-nav")] = a; });
+      if("IntersectionObserver" in window){
+        var secIO = new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            if(en.isIntersecting){
+              Object.keys(navMap).forEach(function(k){ navMap[k].classList.remove("active"); });
+              var a = navMap[en.target.id]; if(a) a.classList.add("active");
+            }
+          });
+        }, {rootMargin:"-40% 0px -55% 0px"});
+        ["about","skills","projects","contact"].forEach(function(id){
+          var s = document.getElementById(id); if(s) secIO.observe(s);
+        });
+      }
+
+      /* ============ Counters ============ */
+      function runCounters(){
+        document.querySelectorAll("[data-count]").forEach(function(el){
+          var target = parseInt(el.getAttribute("data-count"), 10);
+          if(reduced){ el.textContent = target; return; }
+          var start = null;
+          function step(ts){
+            if(!start) start = ts;
+            var p = Math.min((ts - start) / 1100, 1);
+            el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+            if(p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+
+      /* ============ Hero photo tilt ============ */
+      var card = document.getElementById("photoCard");
+      if(card && !reduced && window.matchMedia("(pointer: fine)").matches){
+        var frame = card.parentElement;
+        frame.addEventListener("mousemove", function(e){
+          var r = frame.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - .5;
+          var y = (e.clientY - r.top) / r.height - .5;
+          card.style.transform = "rotateY(" + (x * 7) + "deg) rotateX(" + (-y * 7) + "deg)";
+        });
+        frame.addEventListener("mouseleave", function(){ card.style.transform = ""; });
+      }
+
+      /* ============ Back to top ============ */
+      var toTop = document.getElementById("toTop");
+      toTop.addEventListener("click", function(){
+        window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
+      });
+
+      /* ============ Init ============ */
+      applyLang(lang);
+      runCounters();
+    })();
+    </script>
+  </body>
+</html>
