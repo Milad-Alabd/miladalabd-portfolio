@@ -18,6 +18,14 @@
   ],
   "rewrites": [
     {
+      "source": "/collab",
+      "destination": "https://collab-hub-mu.vercel.app/"
+    },
+    {
+      "source": "/collab/",
+      "destination": "https://collab-hub-mu.vercel.app/"
+    },
+    {
       "source": "/collab/:path*",
       "destination": "https://collab-hub-mu.vercel.app/:path*"
     }
