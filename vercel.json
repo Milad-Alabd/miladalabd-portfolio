@@ -19,19 +19,19 @@
   "rewrites": [
     {
       "source": "/_next/:path*",
-      "destination": "https://collab-hub-mu.vercel.app/_next/:path*"
+      "destination": "https://collab.miladalabd.dev/_next/:path*"
     },
     {
       "source": "/collab",
-      "destination": "https://collab-hub-mu.vercel.app/"
+      "destination": "https://collab.miladalabd.dev/"
     },
     {
       "source": "/collab/",
-      "destination": "https://collab-hub-mu.vercel.app/"
+      "destination": "https://collab.miladalabd.dev/"
     },
     {
       "source": "/collab/:path*",
-      "destination": "https://collab-hub-mu.vercel.app/:path*"
+      "destination": "https://collab.miladalabd.dev/:path*"
     }
   ]
 }
