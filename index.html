@@ -3,7 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      /* Apply the saved/system theme before first paint to avoid a flash. */
+      try{var __t=localStorage.getItem("milad-theme");if(!__t)__t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=__t;}catch(e){document.documentElement.dataset.theme="dark";}
+    </script>
     <meta name="description" content="Portfolio of Milad, IT Security and Software Testing student at Högskolan Dalarna, developing secure full-stack applications with Next.js, TypeScript, and Supabase." />
     <link rel="icon" href="data:," />
     <title>Milad | IT Security and Software Development</title>
@@ -15,11 +19,33 @@
         --bg:#070B14; --panel:#0D1424; --panel-2:#101A30; --line:rgba(148,163,184,.16);
         --text:#E8EEF7; --muted:#94A3B8; --muted-2:#64748B;
         --cyan:#22D3EE; --violet:#8B5CF6; --amber:#F5B544;
+        --navbg:rgba(7,11,20,.72); --menubg:rgba(10,16,30,.97); --media:#0A1120; --lbbg:#05080F;
+        --chipbg:rgba(13,20,36,.82); --fieldbg:rgba(7,11,20,.6); --tagtext:#CBD5E1;
         --grad:linear-gradient(92deg,var(--cyan),var(--violet));
         --radius:18px; --nav-h:68px;
         --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
         --font-display:"Space Grotesk","Inter",system-ui,sans-serif;
       }
+      /* ---------- Light theme ---------- */
+      html[data-theme="light"]{
+        --bg:#F3F6FB; --panel:#FFFFFF; --panel-2:#E9EEF6; --line:rgba(15,23,42,.13);
+        --text:#0F172A; --muted:#475569; --muted-2:#64748B;
+        --cyan:#0891B2; --violet:#7C3AED; --amber:#B45309;
+        --navbg:rgba(243,246,251,.82); --menubg:rgba(255,255,255,.97); --media:#E2E8F0; --lbbg:#F1F5F9;
+        --chipbg:rgba(255,255,255,.92); --fieldbg:rgba(15,23,42,.05); --tagtext:#334155;
+      }
+      html[data-theme="light"] .glow{opacity:.28}
+      html[data-theme="light"] .hero::before{
+        background-image:linear-gradient(rgba(15,23,42,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.07) 1px,transparent 1px)}
+      html[data-theme="light"] .badge{color:#0E7490;border-color:rgba(8,145,178,.4);background:rgba(34,211,238,.12)}
+      html[data-theme="light"] .chip-1{color:#0E7490}
+      html[data-theme="light"] .chip-2{color:#6D28D9}
+      html[data-theme="light"] .chip-3{color:#92400E}
+      html[data-theme="light"] .p-status.live{color:#047857;border-color:rgba(4,120,87,.45)}
+      html[data-theme="light"] .p-status.dev{color:#B45309;border-color:rgba(180,83,9,.45)}
+      html[data-theme="light"] .dlg-note, html[data-theme="light"] .dlg-status-note{color:#B45309}
+      html[data-theme="light"] .hub-entry__label{color:#6D28D9}
+      html[data-theme="light"] .hub-entry__invite-tag{color:#0E7490;background:rgba(8,145,178,.08);border-color:rgba(8,145,178,.35)}
       *{box-sizing:border-box}
       html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 14px)}
       body{
@@ -42,7 +68,7 @@
 
       /* ---------- Nav ---------- */
       .nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);
-        background:rgba(7,11,20,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+        background:var(--navbg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
         border-bottom:1px solid var(--line)}
       .nav-inner{height:100%;display:flex;align-items:center;gap:1.25rem}
       .logo{font-family:var(--font-display);font-weight:700;font-size:1.3rem;text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
@@ -58,6 +84,13 @@
         padding:.32rem .62rem;border-radius:999px;min-height:32px;line-height:1;transition:all .2s}
       .lang-switch button:hover{color:var(--text)}
       .lang-switch button[aria-pressed="true"]{background:var(--grad);color:#fff}
+      .theme-toggle{width:40px;height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center;
+        background:rgba(148,163,184,.09);border:1px solid var(--line);border-radius:999px;color:var(--muted);transition:color .2s,border-color .2s}
+      .theme-toggle:hover{color:var(--text);border-color:rgba(34,211,238,.5)}
+      .theme-toggle svg{width:19px;height:19px}
+      .theme-toggle .ic-moon{display:none}
+      html[data-theme="light"] .theme-toggle .ic-sun{display:none}
+      html[data-theme="light"] .theme-toggle .ic-moon{display:block}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;text-decoration:none;font-weight:600;
         border-radius:12px;padding:.78rem 1.45rem;min-height:48px;font-size:.98rem;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
       .btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 28px -8px rgba(99,102,241,.55)}
@@ -68,7 +101,7 @@
       .burger{display:none;margin-inline-start:.25rem;background:rgba(148,163,184,.07);border:1px solid var(--line);
         border-radius:10px;width:44px;height:44px;align-items:center;justify-content:center;color:var(--text)}
       .mobile-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;z-index:99;
-        background:rgba(10,16,30,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:1rem 0 1.4rem}
+        background:var(--menubg);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:1rem 0 1.4rem}
       .mobile-menu.open{display:block}
       .mobile-menu a{display:flex;align-items:center;min-height:48px;padding:.4rem .4rem;text-decoration:none;font-weight:600;
         font-size:1.05rem;color:var(--text);border-bottom:1px solid rgba(148,163,184,.08)}
@@ -115,7 +148,7 @@
       .photo-card{position:relative;border-radius:22px;padding:3px;background:linear-gradient(140deg,var(--cyan),rgba(139,92,246,.25) 45%,var(--violet));
         box-shadow:0 30px 70px -22px rgba(34,211,238,.35),0 30px 80px -30px rgba(139,92,246,.5);transition:transform .35s ease;will-change:transform}
       .photo-card img{border-radius:19px;width:100%;aspect-ratio:16/10;object-fit:cover}
-      .chip{position:absolute;display:inline-flex;align-items:center;gap:.5rem;background:rgba(13,20,36,.82);
+      .chip{position:absolute;display:inline-flex;align-items:center;gap:.5rem;background:var(--chipbg);
         backdrop-filter:blur(10px);border:1px solid rgba(148,163,184,.28);border-radius:999px;padding:.5rem .95rem;
         font-size:.85rem;font-weight:600;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);animation:floaty 6s ease-in-out infinite}
       .chip svg{width:16px;height:16px;flex:none}
@@ -127,7 +160,7 @@
       @keyframes rise{to{opacity:1;transform:none}}
 
       /* ---------- Marquee ---------- */
-      .marquee{border-block:1px solid var(--line);background:rgba(13,20,36,.55);overflow:hidden;padding:.95rem 0;
+      .marquee{border-block:1px solid var(--line);background:var(--panel);overflow:hidden;padding:.95rem 0;
         -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
       .marquee-track{display:flex;gap:3rem;width:max-content;animation:scrollx 30s linear infinite}
       .marquee:hover .marquee-track{animation-play-state:paused}
@@ -170,7 +203,7 @@
       .skill-ic{width:42px;height:42px;border-radius:11px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;flex:none}
       .skill-ic svg{width:21px;height:21px;color:#fff}
       .chips{display:flex;flex-wrap:wrap;gap:.5rem}
-      .tag{font-size:.86rem;font-weight:500;color:#CBD5E1;background:rgba(148,163,184,.08);border:1px solid var(--line);
+      .tag{font-size:.86rem;font-weight:500;color:var(--tagtext);background:rgba(148,163,184,.08);border:1px solid var(--line);
         border-radius:999px;padding:.34rem .8rem;transition:all .2s}
       .tag:hover{border-color:rgba(34,211,238,.6);color:#fff;box-shadow:0 0 16px -2px rgba(34,211,238,.45);transform:translateY(-1px)}
 
@@ -185,7 +218,7 @@
         transition:transform .3s,border-color .3s,box-shadow .3s;display:flex;flex-direction:column;text-align:start}
       .project-card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.45);box-shadow:0 24px 50px -20px rgba(34,211,238,.25)}
       .project-card.hide{display:none}
-      .p-media{position:relative;aspect-ratio:16/9.4;overflow:hidden;background:#0A1120;flex:none}
+      .p-media{position:relative;aspect-ratio:16/9.4;overflow:hidden;background:var(--media);flex:none}
       .p-media img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s ease}
       .project-card:hover .p-media img{transform:scale(1.045)}
       .p-status{position:absolute;top:.8rem;inset-inline-end:.8rem;font-size:.74rem;font-weight:700;letter-spacing:.04em;
@@ -233,7 +266,7 @@
       .form-card{background:linear-gradient(160deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:1.8rem}
       .field{margin-bottom:1.15rem}
       .field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.45rem}
-      .field input,.field textarea{width:100%;background:rgba(7,11,20,.6);border:1px solid var(--line);border-radius:11px;
+      .field input,.field textarea{width:100%;background:var(--fieldbg);border:1px solid var(--line);border-radius:11px;
         color:var(--text);padding:.78rem 1rem;min-height:48px;transition:border-color .2s,box-shadow .2s}
       .field textarea{min-height:130px;resize:vertical}
       .field input::placeholder,.field textarea::placeholder{color:var(--muted-2)}
@@ -247,7 +280,7 @@
       .foot-inner p{color:var(--muted);margin:0;font-size:.94rem}
       .foot-inner .socials{margin-inline-start:auto}
       .to-top{position:fixed;bottom:calc(1.2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline-end:1.2rem;z-index:90;
-        width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(13,20,36,.9);backdrop-filter:blur(8px);
+        width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);backdrop-filter:blur(8px);
         color:var(--text);display:flex;align-items:center;justify-content:center;opacity:.85;transition:opacity .25s,border-color .25s,transform .25s}
       .to-top:hover{opacity:1;border-color:rgba(34,211,238,.6);transform:translateY(-2px)}
       .to-top svg{width:20px;height:20px}
@@ -256,7 +289,7 @@
       dialog{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:22px;padding:0;
         width:min(680px,calc(100% - 2rem));max-height:88vh;overflow:auto;box-shadow:0 40px 100px -20px rgba(0,0,0,.8)}
       dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(6px)}
-      .dlg-media{position:relative;aspect-ratio:16/8.6;background:#0A1120;overflow:hidden}
+      .dlg-media{position:relative;aspect-ratio:16/8.6;background:var(--media);overflow:hidden}
       .dlg-media img{width:100%;height:100%;object-fit:cover;object-position:top center}
       .dlg-close{position:absolute;top:.9rem;inset-inline-end:.9rem;z-index:3;width:42px;height:42px;border-radius:12px;
         border:1px solid var(--line);background:rgba(7,11,20,.8);color:var(--text);display:flex;align-items:center;justify-content:center}
@@ -267,7 +300,7 @@
       .dlg-body p{color:var(--muted);margin:0 0 1.2rem}
       .dlg-body h4{font-family:var(--font-display);font-size:1rem;margin:1.3rem 0 .6rem}
       .dlg-high{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
-      .dlg-high li{display:flex;gap:.6rem;align-items:flex-start;color:#CBD5E1}
+      .dlg-high li{display:flex;gap:.6rem;align-items:flex-start;color:var(--tagtext)}
       .dlg-high svg{width:17px;height:17px;color:var(--cyan);flex:none;margin-top:.28rem}
       .dlg-actions{margin-top:1.6rem;display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
       .dlg-note{color:var(--amber);font-size:.92rem;font-weight:600;display:inline-flex;gap:.5rem;align-items:center}
@@ -278,7 +311,7 @@
       .dlg-gallery{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
       .gal-item{margin:0}
       .gal-btn{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;
-        background:#0A1120;cursor:zoom-in;transition:border-color .2s,transform .2s}
+        background:var(--media);cursor:zoom-in;transition:border-color .2s,transform .2s}
       .gal-btn:hover{border-color:rgba(34,211,238,.6);transform:translateY(-2px)}
       .gal-btn img{width:100%;height:230px;object-fit:cover;object-position:top center}
       .gal-item figcaption{color:var(--muted);font-size:.9rem;font-weight:600;margin-top:.5rem;text-align:center}
@@ -287,8 +320,8 @@
         .gal-btn img{height:auto;max-height:300px}
       }
       #lightbox{width:min(980px,calc(100% - 2rem))}
-      #lightbox .lb-wrap{position:relative;background:#05080F;border-radius:21px;overflow:hidden}
-      #lightbox img{width:100%;max-height:80vh;object-fit:contain;background:#05080F}
+      #lightbox .lb-wrap{position:relative;background:var(--lbbg);border-radius:21px;overflow:hidden}
+      #lightbox img{width:100%;max-height:80vh;object-fit:contain;background:var(--lbbg)}
       #lightbox figcaption{padding:.85rem 1.1rem;color:var(--text);font-weight:600;font-size:.98rem;text-align:center;background:var(--panel)}
       #lightbox figure{margin:0}
 
@@ -333,6 +366,40 @@
         .reveal{opacity:1;transform:none}
         .marquee-track{animation:none}
       }
+
+      /* Collab Hub: scoped entry point, independent of the project cards. */
+      .hub-entry { padding-block: clamp(2.5rem, 7vw, 6rem); scroll-margin-top: calc(var(--nav-h) + 1rem); }
+      .hub-entry__panel {
+        padding: clamp(1.375rem, 5vw, 4rem);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: linear-gradient(155deg, rgba(139, 92, 246, .10), transparent 58%), var(--panel);
+        color: var(--text);
+      }
+      .hub-entry__label, .hub-entry__access {
+        font: 600 .78rem/1.5 ui-monospace, monospace;
+        letter-spacing: .07em;
+      }
+      .hub-entry__label { color: #c4b5fd; margin: 0 0 .75rem; }
+      .hub-entry__title { font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1.05; margin: 0; }
+      .hub-entry__description { max-inline-size: 41ch; color: var(--muted); margin: 1rem 0 1.4rem; }
+      .hub-entry__access { color: var(--muted); margin: .85rem 0 0; }
+      .hub-entry__stack { margin: 0 0 .25rem; }
+      .hub-entry__stack .tag { border-color: rgba(167, 139, 250, .35); }
+      .hub-entry__invite-tag {
+        display: inline-block;
+        font-weight: 600; font-size: .85rem; line-height: 1.5; letter-spacing: .02em;
+        color: #A5F3FC;
+        background: rgba(34, 211, 238, .08);
+        border: 1px solid rgba(34, 211, 238, .35);
+        border-radius: 999px;
+        padding: .35rem .85rem;
+      }
+      /* Match the rest of the site: buttons go full-width on mobile
+         (same as .hero-ctas .btn, the form submit and the mobile menu). */
+      @media (max-width:640px){
+        .hub-entry .btn { width: 100%; justify-content: center; }
+      }
     </style>
   </head>
   <body>
@@ -345,6 +412,7 @@
           <a href="#about" data-nav="about" data-i18n="navAbout">About</a>
           <a href="#skills" data-nav="skills" data-i18n="navSkills">Skills</a>
           <a href="#projects" data-nav="projects" data-i18n="navProjects">Projects</a>
+          <a href="#collab-hub" data-nav="collab-hub" data-i18n="navHub">Collab Hub</a>
           <a href="#contact" data-nav="contact" data-i18n="navContact">Contact</a>
         </nav>
         <div style="margin-inline-start:auto;display:flex;align-items:center;gap:.8rem" class="nav-right">
@@ -353,6 +421,10 @@
             <button type="button" data-lang="sv" aria-pressed="false">SV</button>
             <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
           </div>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode">
+            <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.3" y2="6.3"/><line x1="17.7" y1="17.7" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.3" y2="17.7"/><line x1="17.7" y1="6.3" x2="19.1" y2="4.9"/></svg>
+            <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
           <a class="btn btn-primary btn-sm btn-talk" href="#contact" data-i18n="navTalk">Let's talk</a>
           <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
@@ -365,6 +437,7 @@
         <a href="#about" data-i18n="navAbout">About</a>
         <a href="#skills" data-i18n="navSkills">Skills</a>
         <a href="#projects" data-i18n="navProjects">Projects</a>
+        <a href="#collab-hub" data-i18n="navHub">Collab Hub</a>
         <a href="#contact" data-i18n="navContact">Contact</a>
         <a class="btn btn-primary" href="#contact" data-i18n="navTalk">Let's talk</a>
       </div>
@@ -498,6 +571,26 @@
         </div>
       </section>
 
+      <!-- ============ COLLAB HUB ============ -->
+      <section id="collab-hub" class="hub-entry" aria-labelledby="collabHubTitle">
+        <div class="wrap">
+          <div class="hub-entry__panel">
+            <p class="hub-entry__label" data-i18n="hubLabel">PRIVATE WORKSPACE · INVITE ONLY</p>
+            <h2 id="collabHubTitle" class="hub-entry__title">Collab Hub</h2>
+            <p class="hub-entry__description" data-i18n="hubDescription">A private workspace for coordinating tasks, sharing updates, and handing off work.</p>
+            <div class="chips hub-entry__stack" aria-label="Tech stack">
+              <span class="tag">Next.js</span>
+              <span class="tag">Supabase</span>
+              <span class="tag">PostgreSQL + RLS</span>
+              <span class="tag" data-i18n="hubAuth">Email one-time code</span>
+              <span class="tag">API tokens</span>
+            </div>
+            <a class="btn btn-ghost" href="https://collab.miladalabd.dev/signin" data-i18n="hubSignIn">Sign in to Collab Hub</a>
+            <p class="hub-entry__access"><span class="hub-entry__invite-tag" data-i18n="hubAccess">Invite only — no public access</span></p>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ CONTACT ============ -->
       <section id="contact" class="contact" aria-labelledby="contactTitle" style="padding-top:1rem">
         <div class="wrap">
@@ -620,8 +713,9 @@
       /* ============ Translations ============ */
       var T = {
         en:{
+          navHub:"Collab Hub", hubLabel:"PRIVATE WORKSPACE · INVITE ONLY", hubDescription:"A private workspace for coordinating tasks, sharing updates, and handing off work.", hubSignIn:"Sign in to Collab Hub", hubAuth:"Email one-time code", hubAccess:"Invite only — no public access.",
           skip:"Skip to content", navAbout:"About", navSkills:"Skills", navProjects:"Projects", navContact:"Contact", navTalk:"Let's talk",
-          menuOpen:"Open menu", menuClose:"Close menu",
+          menuOpen:"Open menu", menuClose:"Close menu", themeToLight:"Switch to light mode", themeToDark:"Switch to dark mode",
           badge:"Available for new opportunities", heroHi:"Hi, I'm", heroRole:"IT Security & Web Development",
           heroH1a:"Building resilient,", heroH1b:"secure software.",
           heroIntro:"I am an IT Security and Software Testing student at Högskolan Dalarna, developing full-stack applications with security integrated across the software development lifecycle.",
@@ -672,6 +766,7 @@
                {src:"assets/img-e6c373e80c.png", alt:"SimpleChat sign-in screen on mobile in the dark theme: Continue with Google, Continue with Phone Number, and email and password fields", cap:"Sign-in, mobile (dark theme)"}
              ]},
             {id:"happybit", cat:"Social platform", title:"HappyBit", filter:"apps", status:"live", live:"https://happy-bit.vercel.app",
+             statusNote:"Status: Live, as a learning project — not hardened for production; known security issues are documented.",
              img:"assets/img-2c4b25cb87.png", imgAlt:"Screenshot of the HappyBit social app home feed with the post composer and a photo post", tech:["Next.js","Firebase","Cloudinary"],
              desc:"A social web application with a home feed, photo and video posts, groups, notifications, private messages, user profiles, and an in-app AI assistant.",
              long:"HappyBit is a social web app built around a home feed where people share text, photo, and video posts. Around the feed sit groups, notifications, and user profiles with followers, alongside private messaging and an in-app AI assistant. Built with Next.js and Firebase, it uses Cloudinary for media handling — uploads, storage, and delivery — so photo and video posts stay fast, and the layout adapts from a wide desktop view to a compact mobile one.",
@@ -696,6 +791,7 @@
              long:"Barberare Osama is the website and online appointment booking system for a barbershop in Borlänge, Sweden. Visitors can browse services and prices, then book an appointment through a structured flow, with booking data managed in Supabase.",
              high:["Online appointment booking flow","Service and business presentation","Supabase-backed data management"]},
             {id:"driveport", cat:"Marketplace prototype", title:"DrivePort", filter:"apps", status:"dev", live:null,
+             statusNote:"Status: In development. No live demo yet; screenshots present demo data.",
              img:"assets/img-2bab548c95.webp", imgAlt:"Screenshot of a DrivePort vehicle listing page (demo data)", tech:["Next.js","Express","TypeScript","PostgreSQL","Prisma"],
              desc:"A vehicle marketplace prototype featuring searchable listings, dealer profiles, and an enclosed transport request flow. Screenshots present demo data.",
              long:"DrivePort is a vehicle marketplace prototype built with Next.js, Express, TypeScript, and PostgreSQL with Prisma. It features searchable listings, dealer profiles, and an enclosed transport request flow for moving vehicles between sellers and buyers. The project is in development and has no live demo yet; the screenshots present demo data.",
@@ -703,8 +799,9 @@
           ]
         },
         sv:{
+          navHub:"Collab Hub", hubLabel:"PRIVAT ARBETSYTA · ENDAST INBJUDNA", hubDescription:"En privat arbetsyta för att samordna uppgifter, dela uppdateringar och lämna över arbete.", hubSignIn:"Logga in på Collab Hub", hubAuth:"Engångskod via e-post", hubAccess:"Endast för inbjudna — ingen allmän åtkomst.",
           skip:"Hoppa till innehållet", navAbout:"Om mig", navSkills:"Kompetens", navProjects:"Projekt", navContact:"Kontakt", navTalk:"Hör av dig",
-          menuOpen:"Öppna menyn", menuClose:"Stäng menyn",
+          menuOpen:"Öppna menyn", menuClose:"Stäng menyn", themeToLight:"Byt till ljust läge", themeToDark:"Byt till mörkt läge",
           badge:"Tillgänglig för nya möjligheter", heroHi:"Hej, jag är", heroRole:"IT-säkerhet & webbutveckling",
           heroH1a:"Bygger motståndskraftig,", heroH1b:"säker programvara.",
           heroIntro:"Jag studerar IT-säkerhet och programvarutestning vid Högskolan Dalarna och utvecklar fullstackapplikationer med säkerhet integrerad genom hela utvecklingslivscykeln.",
@@ -755,6 +852,7 @@
                {src:"assets/img-e6c373e80c.png", alt:"SimpleChats inloggningsskärm på mobilen i mörkt tema: Fortsätt med Google, Fortsätt med telefonnummer samt fält för e-post och lösenord", cap:"Inloggning, mobil (mörkt tema)"}
              ]},
             {id:"happybit", cat:"Social plattform", title:"HappyBit", filter:"apps", status:"live", live:"https://happy-bit.vercel.app",
+             statusNote:"Status: Live, som ett lärandeprojekt — inte härdat för produktion; kända säkerhetsbrister är dokumenterade.",
              img:"assets/img-2c4b25cb87.png", imgAlt:"Skärmbild av sociala appen HappyBits hemflöde med inläggsskapare och ett fotoinlägg", tech:["Next.js","Firebase","Cloudinary"],
              desc:"En social webbapplikation med hemflöde, foto- och videoinlägg, grupper, aviseringar, privata meddelanden, användarprofiler och en inbyggd AI-assistent.",
              long:"HappyBit är en social webbapp byggd kring ett hemflöde där användare delar text-, foto- och videoinlägg. Runt flödet finns grupper, aviseringar och användarprofiler med följare, tillsammans med privata meddelanden och en inbyggd AI-assistent. Appen är byggd med Next.js och Firebase och använder Cloudinary för mediehantering — uppladdning, lagring och leverans — så att foto- och videoinlägg förblir snabba, och layouten anpassar sig från en bred datorvy till en kompakt mobilvy.",
@@ -779,6 +877,7 @@
              long:"Barberare Osama är webbplatsen och systemet för tidsbokning online för en barberarsalong i Borlänge, Sverige. Besökare kan bläddra bland tjänster och priser och sedan boka en tid genom ett strukturerat flöde, med bokningsdata hanterad i Supabase.",
              high:["Bokningsflöde för tidsbokning online","Presentation av tjänster och verksamhet","Datahantering med Supabase"]},
             {id:"driveport", cat:"Prototyp av marknadsplats", title:"DrivePort", filter:"apps", status:"dev", live:null,
+             statusNote:"Status: Under utveckling. Ingen livedemo ännu; skärmbilderna visar demodata.",
              img:"assets/img-2bab548c95.webp", imgAlt:"Skärmbild av en fordonsannons på DrivePort (demodata)", tech:["Next.js","Express","TypeScript","PostgreSQL","Prisma"],
              desc:"En prototyp av en fordonsmarknadsplats med sökbara annonser, handlarprofiler och ett slutet flöde för transportförfrågningar. Skärmbilderna visar demodata.",
              long:"DrivePort är en prototyp av en fordonsmarknadsplats byggd med Next.js, Express, TypeScript och PostgreSQL med Prisma. Den har sökbara annonser, handlarprofiler och ett slutet flöde för transportförfrågningar för att flytta fordon mellan säljare och köpare. Projektet är under utveckling och har ingen livedemo ännu; skärmbilderna visar demodata.",
@@ -786,8 +885,9 @@
           ]
         },
         ar:{
+          navHub:"Collab Hub", hubLabel:"مساحة عمل خاصة · بالدعوة فقط", hubDescription:"مساحة خاصة لتنسيق المهام ومشاركة التحديثات وتسليم العمل.", hubSignIn:"تسجيل الدخول إلى Collab Hub", hubAuth:"رمز دخول لمرة واحدة عبر البريد", hubAccess:"بالدعوة فقط — لا دخول عام.",
           skip:"تخطَّ إلى المحتوى", navAbout:"نبذة عني", navSkills:"المهارات", navProjects:"المشاريع", navContact:"تواصل", navTalk:"لنبدأ الحديث",
-          menuOpen:"فتح القائمة", menuClose:"إغلاق القائمة",
+          menuOpen:"فتح القائمة", menuClose:"إغلاق القائمة", themeToLight:"التبديل إلى الوضع الفاتح", themeToDark:"التبديل إلى الوضع الداكن",
           badge:"متاح لفرص جديدة", heroHi:"مرحبًا، أنا", heroRole:"أمن المعلومات وتطوير الويب",
           heroH1a:"بناء برمجيات مرنة،", heroH1b:"وآمنة.",
           heroIntro:"أنا طالب في أمن المعلومات واختبار البرمجيات في جامعة دالارنا (Högskolan Dalarna)، أطوّر تطبيقات متكاملة مع دمج الأمان في جميع مراحل دورة حياة تطوير البرمجيات.",
@@ -838,6 +938,7 @@
                {src:"assets/img-e6c373e80c.png", alt:"شاشة تسجيل الدخول إلى SimpleChat على الجوال بالسمة الداكنة: المتابعة عبر Google والمتابعة برقم الهاتف وحقلا البريد الإلكتروني وكلمة المرور", cap:"تسجيل الدخول، الجوال (السمة الداكنة)"}
              ]},
             {id:"happybit", cat:"منصة اجتماعية", title:"HappyBit", filter:"apps", status:"live", live:"https://happy-bit.vercel.app",
+             statusNote:"الحالة: يعمل، كمشروع تعليمي — غير مؤمّن للإنتاج؛ مشاكل الأمان معروفة وموثقة.",
              img:"assets/img-2c4b25cb87.png", imgAlt:"لقطة شاشة للخلاصة الرئيسية في تطبيق HappyBit الاجتماعي مع مُنشئ المنشورات ومنشور مصوّر", tech:["Next.js","Firebase","Cloudinary"],
              desc:"تطبيق ويب اجتماعي يضم خلاصة رئيسية ومنشورات صور وفيديو ومجموعات وإشعارات ورسائل خاصة وملفات شخصية للمستخدمين ومساعد ذكاء اصطناعي مدمجًا.",
              long:"HappyBit هو تطبيق ويب اجتماعي يتمحور حول خلاصة رئيسية يشارك فيها المستخدمون منشورات نصية ومصوّرة ومقاطع فيديو. وحول الخلاصة توجد المجموعات والإشعارات والملفات الشخصية للمستخدمين مع المتابِعين، إلى جانب الرسائل الخاصة ومساعد ذكاء اصطناعي مدمج. بُني التطبيق بـ Next.js وFirebase، ويستخدم Cloudinary لإدارة الوسائط — الرفع والتخزين والتوصيل — لتبقى منشورات الصور والفيديو سريعة، ويتكيّف التخطيط من عرض سطح مكتب واسع إلى عرض جوال مدمج.",
@@ -862,6 +963,7 @@
              long:"Barberare Osama هو الموقع الإلكتروني ونظام حجز المواعيد عبر الإنترنت لصالون حلاقة في بورلينغه، السويد. يستطيع الزوار تصفّح الخدمات والأسعار ثم حجز موعد عبر تدفق منظّم، مع إدارة بيانات الحجز في Supabase.",
              high:["تدفق حجز المواعيد عبر الإنترنت","عرض الخدمات والنشاط التجاري","إدارة بيانات مدعومة بـ Supabase"]},
             {id:"driveport", cat:"نموذج أولي لسوق", title:"DrivePort", filter:"apps", status:"dev", live:null,
+             statusNote:"الحالة: قيد التطوير. لا توجد نسخة تجريبية مباشرة بعد؛ تُظهر لقطات الشاشة بيانات تجريبية.",
              img:"assets/img-2bab548c95.webp", imgAlt:"لقطة شاشة لصفحة إعلان سيارة على DrivePort (بيانات تجريبية)", tech:["Next.js","Express","TypeScript","PostgreSQL","Prisma"],
              desc:"نموذج أولي لسوق سيارات يضم قوائم قابلة للبحث وملفات للوكلاء وتدفقًا مغلقًا لطلبات النقل. تُظهر لقطات الشاشة بيانات تجريبية.",
              long:"DrivePort هو نموذج أولي لسوق سيارات مبني بـ Next.js وExpress وTypeScript وPostgreSQL مع Prisma. يضم قوائم قابلة للبحث وملفات للوكلاء وتدفقًا مغلقًا لطلبات النقل لنقل السيارات بين البائعين والمشترين. المشروع قيد التطوير ولا توجد نسخة تجريبية مباشرة بعد؛ تُظهر لقطات الشاشة بيانات تجريبية.",
@@ -1009,6 +1111,24 @@
       document.getElementById("lbClose").addEventListener("click", function(){ lb.close(); });
       lb.addEventListener("click", function(e){ if(e.target===lb) lb.close(); });
 
+      /* ============ Theme ============ */
+      var themeBtn = document.getElementById("themeToggle");
+      var metaCS = document.querySelector('meta[name="color-scheme"]');
+      function currentTheme(){ return document.documentElement.dataset.theme === "light" ? "light" : "dark"; }
+      function syncThemeBtn(){
+        if(!themeBtn) return;
+        themeBtn.setAttribute("aria-label", currentTheme()==="light" ? t().themeToDark : t().themeToLight);
+      }
+      function applyTheme(th, save){
+        document.documentElement.dataset.theme = th;
+        if(metaCS) metaCS.setAttribute("content", th);
+        if(save){ try{ localStorage.setItem("milad-theme", th); }catch(e){} }
+        syncThemeBtn();
+      }
+      if(themeBtn) themeBtn.addEventListener("click", function(){
+        applyTheme(currentTheme()==="light" ? "dark" : "light", true);
+      });
+
       /* ============ Language ============ */
       function applyLang(l){
         lang = l;
@@ -1036,6 +1156,7 @@
         });
         document.getElementById("burger").setAttribute("aria-label", menuOpen ? d.menuClose : d.menuOpen);
         renderSkills(); renderFilters(); renderProjects();
+        syncThemeBtn();
       }
       document.querySelectorAll(".lang-switch button").forEach(function(b){
         b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang")); });
@@ -1128,7 +1249,7 @@
             }
           });
         }, {rootMargin:"-40% 0px -55% 0px"});
-        ["about","skills","projects","contact"].forEach(function(id){
+        ["about","skills","projects","collab-hub","contact"].forEach(function(id){
           var s = document.getElementById(id); if(s) secIO.observe(s);
         });
       }
@@ -1169,6 +1290,7 @@
       });
 
       /* ============ Init ============ */
+      applyTheme(currentTheme(), false);
       applyLang(lang);
       runCounters();
     })();
